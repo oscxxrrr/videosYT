@@ -1,0 +1,85 @@
+name: Short diario
+
+on:
+  schedule:
+    # GitHub usa hora UTC. 16:30 UTC = 17:30 en Espa├▒a (invierno) / 18:30 (verano).
+    # El v├¡deo tarda ~15-25 min en generarse y GitHub puede retrasar el inicio unos minutos.
+    - cron: "30 16 * * *"
+    # Reintento autom├ítico: si la ejecuci├│n anterior fall├│, esta la completa (si no, no hace nada).
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modo"
+        type: choice
+        options: [publicar, prueba-sin-subir]
+        default: publicar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-depth.txt
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Cach├® del modelo de profundidad
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-depth-anything-v2-small
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-depth.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Configurar git (para guardar el estado)
+        run: |
+          git config user.name "short-bot"
+          git config user.email "short-bot@users.noreply.github.com"
+
+      - name: Generar y publicar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATE_GIT_PUSH: "1"
+        run: |
+          if [ "${{ inputs.mode }}" = "prueba-sin-subir" ]; then
+            python -m src.main run --no-upload
+          else
+            python -m src.main run
+          fi
+
+      - name: Guardar v├¡deo como artefacto (7 d├¡as)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: output/**/video.mp4
+          retention-days: 7
+          if-no-files-found: ignore
