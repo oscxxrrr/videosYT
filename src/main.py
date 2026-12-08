@@ -24,7 +24,7 @@ from . import notify
 from .config import DATA_DIR, OUTPUT_DIR, load_config, setup_logging
 from .llm import LLM
 from .state import State
-from .story import build_metadata, count_words, new_story, plan_scenes, write_chapter
+from .story import assign_voices, build_metadata, count_words, new_story, plan_scenes, write_chapter
 
 log = logging.getLogger("main")
 
@@ -49,12 +49,14 @@ def ensure_story(state: State, llm: LLM, cfg: dict, today: date, force_new: bool
 
 def ensure_text(state: State, llm: LLM, cfg: dict, story: dict, part: int, today: date) -> dict:
     ch = story["chapters"].setdefault(str(part), {"part": part})
+    if cfg["story"].get("mode") == "dialogue" and any("voice" not in c for c in story["bible"]["characters"]):
+        assign_voices(story["bible"]["characters"], cfg)  # historia empezada antes de activar el modo diálogo
     if "text" not in ch:
         res = write_chapter(llm, cfg, story, part)
         ch.update(res, written_on=today.isoformat())
         state.save(f"{story['title']}: texto parte {part}")
     if "plan" not in ch:
-        ch["plan"] = plan_scenes(llm, cfg, story, part, ch["text"])
+        ch["plan"] = plan_scenes(llm, cfg, story, part, ch["text"], ch.get("lines"))
         state.save(f"{story['title']}: escenas parte {part}")
     return ch
 
@@ -63,9 +65,9 @@ def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> st
     # Imports pesados aquí para que `status` sea rápido
     from .depth import depth_maps
     from .images import ImageGenerator
-    from .render import render_video, scene_timings
+    from .render import render_video, scene_timings, scene_timings_from_lines
     from .subtitles import build_ass
-    from .tts import synthesize
+    from .tts import synthesize, synthesize_dialogue
 
     ch = story["chapters"][str(part)]
     total = story["total_parts"]
@@ -73,14 +75,17 @@ def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> st
     work = OUTPUT_DIR / f"{story['id']}_parte{part}"
     work.mkdir(parents=True, exist_ok=True)
 
-    prefix = f"{title}. Parte {part}. " if cfg["story"].get("spoken_intro", True) else ""
     log.info("── Parte %d/%d de «%s» ──", part, total, title)
-
-    audio, words, dur = synthesize(prefix + ch["text"], cfg, work)
     scenes = ch["plan"]["scenes"]
+    if ch.get("lines"):  # modo diálogo: cada personaje con su voz, sin narrador
+        audio, words, dur, line_starts = synthesize_dialogue(ch["lines"], story["bible"]["characters"], cfg, work)
+        starts = scene_timings_from_lines(scenes, line_starts, dur)
+    else:
+        prefix = f"{title}. Parte {part}. " if cfg["story"].get("spoken_intro", True) else ""
+        audio, words, dur = synthesize(prefix + ch["text"], cfg, work)
+        starts = scene_timings(scenes, words, dur, count_words(prefix))
     images = ImageGenerator(cfg).generate(story, scenes, work)
     depths = depth_maps(images, cfg)
-    starts = scene_timings(scenes, words, dur, count_words(prefix))
     tail = cfg["video"].get("tail_s", 0.8)
     subs = build_ass(words, cfg, title, part, total, dur + tail, work / "subs.ass")
     video = render_video(images, depths, starts, audio, subs, dur, cfg, work / "video.mp4",

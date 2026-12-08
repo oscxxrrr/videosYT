@@ -1,12 +1,11 @@
 name: Short diario
 
 on:
-  schedule:
-    # GitHub usa hora UTC. 16:30 UTC = 17:30 en España (invierno) / 18:30 (verano).
-    # El vídeo tarda ~15-25 min en generarse y GitHub puede retrasar el inicio unos minutos.
-    - cron: "30 16 * * *"
-    # Reintento automático: si la ejecución anterior falló, esta la completa (si no, no hace nada).
-    - cron: "30 19 * * *"
+  # PROGRAMACIÓN DIARIA EN PAUSA hasta dar el visto bueno a los vídeos de prueba.
+  # Para activarla, quita el "#" de las 3 líneas siguientes.
+  # schedule:
+  #   - cron: "30 16 * * *"   # 16:30 UTC = 17:30 España (invierno) / 18:30 (verano)
+  #   - cron: "30 19 * * *"   # reintento automático si la anterior falló
   workflow_dispatch:
     inputs:
       mode:

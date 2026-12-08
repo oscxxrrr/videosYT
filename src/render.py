@@ -45,6 +45,17 @@ def scene_timings(scenes: list[dict], words: list[dict], duration: float, intro_
     return starts
 
 
+def scene_timings_from_lines(scenes: list[dict], line_starts: list[float], duration: float,
+                             min_len: float = 2.0) -> list[float]:
+    """Modo diálogo: cada escena empieza cuando arranca su intervención."""
+    starts = [0.0] + [line_starts[min(sc.get("line", 0), len(line_starts) - 1)] for sc in scenes[1:]]
+    for i in range(1, len(starts)):
+        starts[i] = max(starts[i], starts[i - 1] + min_len)
+    while len(starts) > 1 and starts[-1] > duration - min_len:
+        starts.pop()
+    return starts
+
+
 class SceneAnimator:
     def __init__(self, img: np.ndarray, depth: np.ndarray | None, W: int, H: int, rng: random.Random):
         self.W, self.H = W, H

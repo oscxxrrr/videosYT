@@ -12,7 +12,10 @@ story:
   parts_per_week: 7            # lunes = Parte 1 ... domingo = Parte 7
   min_words: 260               # 260-290 palabras ≈ 1:45-2:00 de narración
   max_words: 290
-  spoken_intro: true           # la voz dice "<Título>. Parte X." al principio
+  dialogue_min_words: 200      # en modo diálogo hay pausas entre frases: algo menos de texto (~1,85 palabras/s)
+  dialogue_max_words: 225
+  mode: dialogue               # dialogue = solo voces de personajes (sin narrador) | narration = un narrador
+  spoken_intro: true           # (solo modo narration) la voz dice "<Título>. Parte X." al principio
   max_catchup: 1               # si se saltó un día, cuántas partes atrasadas sube además de la de hoy
 
 llm:
@@ -22,7 +25,24 @@ llm:
   temperature: 0.9
 
 tts:
-  voice: es-ES-AlvaroNeural    # otras: es-ES-ElviraNeural, es-MX-JorgeNeural, es-MX-DaliaNeural
+  voice: es-ES-AlvaroNeural    # voz del narrador (solo modo narration)
+  line_pause_s: 0.22           # silencio entre frases del mismo personaje
+  speaker_pause_s: 0.38        # silencio al cambiar de personaje
+  # Tipos de voz para los personajes (modo dialogue). El guionista elige uno por personaje.
+  # pitch/rate modifican la voz base: así se consiguen niños, ancianos, villanos...
+  voices:
+    nino:      {voice: es-ES-XimenaNeural, pitch: "+28Hz", rate: "+6%",  desc: "niño de 7-12 años"}
+    nina:      {voice: es-ES-ElviraNeural, pitch: "+48Hz", rate: "+8%",  desc: "niña de 7-12 años"}
+    chico:     {voice: es-ES-AlvaroNeural, pitch: "+14Hz", rate: "+6%",  desc: "chico adolescente o joven"}
+    chica:     {voice: es-ES-XimenaNeural, pitch: "+8Hz",  rate: "+4%",  desc: "chica adolescente o joven"}
+    hombre:    {voice: es-ES-AlvaroNeural, pitch: "+0Hz",  rate: "+0%",  desc: "hombre adulto"}
+    mujer:     {voice: es-ES-ElviraNeural, pitch: "+0Hz",  rate: "+0%",  desc: "mujer adulta"}
+    anciano:   {voice: es-ES-AlvaroNeural, pitch: "-14Hz", rate: "-12%", desc: "hombre anciano, sabio"}
+    anciana:   {voice: es-ES-ElviraNeural, pitch: "-12Hz", rate: "-12%", desc: "mujer anciana"}
+    villano:   {voice: es-ES-AlvaroNeural, pitch: "-24Hz", rate: "-8%",  desc: "villano de voz grave y amenazante"}
+    villana:   {voice: es-ES-XimenaNeural, pitch: "-16Hz", rate: "-6%",  desc: "villana fría y siniestra"}
+    criatura:  {voice: es-ES-AlvaroNeural, pitch: "-34Hz", rate: "-15%", desc: "criatura, monstruo o dragón enorme"}
+    duende:    {voice: es-ES-ElviraNeural, pitch: "+70Hz", rate: "+14%", desc: "criatura pequeña, hada o duende"}
   min_seconds: 105             # 1:45
   max_seconds: 120             # 2:00
   target_seconds: 112
