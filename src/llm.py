@@ -63,7 +63,7 @@ class LLM:
             "contents": [{"role": "user", "parts": [{"text": user}]}],
             "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
         }
-        r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=180,
+        r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=90,
                           headers={"x-goog-api-key": key})
         _raise_for(r)
         data = r.json()

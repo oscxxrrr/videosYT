@@ -37,10 +37,10 @@ visual:
   negative: "text, letters, watermark, logo, signature, blurry, deformed hands, extra limbs, photo, realistic"
   image_width: 768
   image_height: 1344
-  providers: [pollinations, huggingface]   # huggingface solo se usa si hay HF_TOKEN
-  pollinations_url: "https://image.pollinations.ai/prompt/{prompt}"
+  providers: [pollinations]   # huggingface ya no ofrece modelos de imagen gratis (se puede añadir si vuelve)
+  pollinations_url: "https://gen.pollinations.ai/image/{prompt}"   # la API nueva sí usa tu POLLINATIONS_TOKEN
   pollinations_model: flux
-  pollinations_min_interval_s: 16          # sin token el límite es ~1 imagen cada 15 s; con token puedes bajarlo a 6
+  pollinations_min_interval_s: 3           # con token no hay límite por tiempo
   huggingface_url: "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
   parallax: true                            # efecto 3D de profundidad (necesita torch + transformers)
   depth_model: depth-anything/Depth-Anything-V2-Small-hf
