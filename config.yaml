@@ -17,8 +17,8 @@ story:
 
 llm:
   order: [gemini, groq]        # se prueba en este orden; si uno falla pasa al siguiente
-  gemini_models: ["gemini-flash-latest", "gemini-2.5-flash"]
-  groq_models: ["llama-3.3-70b-versatile"]
+  gemini_models: ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]  # el 1º es el mejor; los "lite" casi nunca se saturan
+  groq_models: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
   temperature: 0.9
 
 tts:

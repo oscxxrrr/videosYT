@@ -46,8 +46,12 @@ class LLM:
                         log.warning("%s/%s no disponible: %s", provider, model, e)
                         break
                     except Exception as e:  # cuota, red, JSON roto: reintentar
-                        wait = 15 * (attempt + 1)
                         errors.append(f"{provider}/{model}#{attempt + 1}: {e}")
+                        if _overloaded(e):  # saturado o colgado: mejor probar el siguiente modelo ya
+                            log.warning("%s/%s saturado (%s). Paso al siguiente modelo", provider, model,
+                                        str(e)[:80])
+                            break
+                        wait = 15 * (attempt + 1)
                         log.warning("%s/%s falló (%s). Reintento en %ss", provider, model, e, wait)
                         time.sleep(wait)
         raise LLMError("Ningún proveedor LLM respondió:\n" + "\n".join(errors[-8:]))
@@ -82,6 +86,11 @@ class LLM:
 
 class _Fatal(Exception):
     pass
+
+
+def _overloaded(e: Exception) -> bool:
+    msg = str(e)
+    return isinstance(e, requests.Timeout) or "HTTP 503" in msg or "UNAVAILABLE" in msg
 
 
 def _raise_for(r: requests.Response) -> None:
