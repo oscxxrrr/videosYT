@@ -87,12 +87,14 @@ class SceneAnimator:
         mx = cx + self.gx / z
         my = cy + self.gy / z
         if self.depth is not None:
-            d = cv2.remap(self.depth, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            d = cv2.remap(self.depth, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR,
+                          borderMode=cv2.BORDER_REFLECT)
             t = (e - 0.5) * 2  # -1 → 1
             mx = mx - d * (self.par[0] * t + self.dolly * e * self.gx / z)
             my = my - d * (self.par[1] * t + self.dolly * e * self.gy / z)
-        mx = cv2.resize(mx, (self.W, self.H), interpolation=cv2.INTER_LINEAR)
-        my = cv2.resize(my, (self.W, self.H), interpolation=cv2.INTER_LINEAR)
+        # OpenCV 5 exige mapas float32 (los cálculos con la profundidad los suben a float64)
+        mx = cv2.resize(mx.astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)
+        my = cv2.resize(my.astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)
         return cv2.remap(self.src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
