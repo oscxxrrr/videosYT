@@ -57,8 +57,10 @@ def scene_timings_from_lines(scenes: list[dict], line_starts: list[float], durat
 
 
 class SceneAnimator:
-    def __init__(self, img: np.ndarray, depth: np.ndarray | None, W: int, H: int, rng: random.Random):
+    def __init__(self, img: np.ndarray, depth: np.ndarray | None, W: int, H: int, rng: random.Random,
+                 fx=None):
         self.W, self.H = W, H
+        self.fx = fx
         margin = 1.18
         scale = max(W * margin / img.shape[1], H * margin / img.shape[0])
         self.src = cv2.resize(img, None, fx=scale, fy=scale, interpolation=cv2.INTER_LANCZOS4)
@@ -89,12 +91,15 @@ class SceneAnimator:
         gy = (np.arange(self.hh, dtype=np.float32) + 0.5) * 2 - H / 2
         self.gx, self.gy = np.meshgrid(gx, gy)
 
-    def frame(self, p: float) -> np.ndarray:
+    def frame(self, p: float, t_abs: float = 0.0) -> np.ndarray:
         e = _ease(p)
         z = self.z0 + (self.z1 - self.z0) * e
         (px0, py0), (px1, py1) = self.pan
         cx = self.sw / 2 + px0 + (px1 - px0) * e
         cy = self.sh / 2 + py0 + (py1 - py0) * e
+        if self.fx is not None:  # temblor de cámara en escenas de acción
+            dx, dy = self.fx.shake_offset(t_abs)
+            cx, cy = cx + dx, cy + dy
         mx = cx + self.gx / z
         my = cy + self.gy / z
         if self.depth is not None:
@@ -103,15 +108,24 @@ class SceneAnimator:
             t = (e - 0.5) * 2  # -1 → 1
             mx = mx - d * (self.par[0] * t + self.dolly * e * self.gx / z)
             my = my - d * (self.par[1] * t + self.dolly * e * self.gy / z)
+            if self.fx is not None:  # "respiración": lo cercano (personajes) se estira y encoge suavemente
+                b = self.fx.breath(t_abs)
+                if b:
+                    near = np.clip(d, 0, None) * 2.0
+                    my = my + near * b * (self.gy - self.H / 2) / z
+                    mx = mx - near * b * 0.35 * self.gx / z
         # OpenCV 5 exige mapas float32 (los cálculos con la profundidad los suben a float64)
         mx = cv2.resize(mx.astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)
         my = cv2.resize(my.astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)
-        return cv2.remap(self.src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        out = cv2.remap(self.src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        return self.fx.apply(out, t_abs) if self.fx is not None else out
 
 
 # ----------------------------------------------------------------------
 def render_video(image_paths: list[Path], depths: list, starts: list[float], audio: Path,
-                 subs: Path, duration: float, cfg: dict, out_path: Path, seed: int) -> Path:
+                 subs: Path, duration: float, cfg: dict, out_path: Path, seed: int,
+                 prompts: list[str] | None = None, fx_choices: list[dict] | None = None) -> Path:
+    from .effects import SceneFX
     v = cfg["video"]
     W, H, fps = v["width"], v["height"], v["fps"]
     xfade = v.get("crossfade_s", 0.45)
@@ -122,7 +136,15 @@ def render_video(image_paths: list[Path], depths: list, starts: list[float], aud
     image_paths, depths = image_paths[:n_sc], depths[:n_sc]
 
     rng = random.Random(seed)
-    animators = [SceneAnimator(cv2.imread(str(p)), d, W, H, rng) for p, d in zip(image_paths, depths)]
+    prompts = (prompts or [])[:n_sc] + [""] * max(0, n_sc - len(prompts or []))
+    fx_cfg = cfg.get("effects", {})
+    animators = []
+    for i, (p, d) in enumerate(zip(image_paths, depths)):
+        choice = (fx_choices or [])[i] if i < len(fx_choices or []) else None
+        fx = SceneFX(prompts[i], W, H, rng, fx_cfg, choice) if fx_cfg.get("enabled", True) else None
+        if fx is not None:
+            log.info("Escena %d: efectos %s", i + 1, ", ".join(fx.names))
+        animators.append(SceneAnimator(cv2.imread(str(p)), d, W, H, rng, fx))
     ends = starts[1:] + [total]
 
     # Fuente para los subtítulos
@@ -162,10 +184,10 @@ def render_video(image_paths: list[Path], depths: list, starts: list[float], aud
             while s + 1 < n_sc and t >= starts[s + 1]:
                 s += 1
             span = ends[s] - starts[s] + (xfade if s + 1 < n_sc else 0)
-            frame = animators[s].frame((t - starts[s]) / span)
+            frame = animators[s].frame((t - starts[s]) / span, t)
             if s > 0 and t - starts[s] < xfade:
                 prev_span = ends[s - 1] - starts[s - 1] + xfade
-                prev = animators[s - 1].frame((t - starts[s - 1]) / prev_span)
+                prev = animators[s - 1].frame((t - starts[s - 1]) / prev_span, t)
                 a = _ease((t - starts[s]) / xfade)
                 frame = cv2.addWeighted(frame, a, prev, 1 - a, 0)
             proc.stdin.write(frame.tobytes())

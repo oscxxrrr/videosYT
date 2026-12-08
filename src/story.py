@@ -129,7 +129,7 @@ def write_dialogue_chapter(llm: LLM, cfg: dict, story: dict, part: int) -> dict:
     """Capítulo SOLO con diálogos de los personajes (sin narrador), como un radioteatro."""
     s = cfg["story"]
     total = story["total_parts"]
-    lo, hi = s.get("dialogue_min_words", 200), s.get("dialogue_max_words", 225)
+    lo, hi = s.get("dialogue_min_words", 215), s.get("dialogue_max_words", 245)
     summaries, last_text, role = _chapter_context(story, part)
     chars = story["bible"]["characters"]
     names = [c["name"] for c in chars]
@@ -297,11 +297,17 @@ el último menor que {len(lines)}). Para cada plano escribe un prompt de imagen 
 espectacular de lo que ocurre en ese tramo: muestra al personaje que habla (con su descripción visual completa)
 y con quién habla, su emoción y gesto, el lugar, la iluminación y el tipo de plano (close-up, medium shot, wide shot,
 over-the-shoulder, low angle...). Varía los planos. Nunca pidas texto escrito.
+Elige también los efectos animados del plano según lo que pasa en él (no según el pelo u ojos de los personajes):
+- "particles": "embers" (fuego, lava, forja), "snow" (nieva), "rain" (llueve), "sparkles" (magia, cristales,
+  estrellas), "dust" (cualquier otro caso)
+- "fog": true si hay niebla, humo, bruma o es una cueva/pantano
+- "action": true si hay lucha, persecución, explosión, derrumbe o un monstruo atacando (tiembla la cámara)
+- "light": true si hay fuego, rayos o magia brillando (la luz parpadea)
 
 {_META_TASK}
 
 Devuelve JSON:
-{{"scenes": [{{"line": 0, "prompt": "english image prompt"}}],
+{{"scenes": [{{"line": 0, "prompt": "english image prompt", "particles": "dust", "fog": false, "action": false, "light": false}}],
   "hook": "...", "description": "...", "tags": ["..."]}}"""
     data = llm.json(system, user, temperature=0.7)
     raw = [sc for sc in data.get("scenes", []) if sc.get("prompt")]
@@ -312,7 +318,8 @@ Devuelve JSON:
         except (TypeError, ValueError):
             continue
         if last < ln < len(lines):
-            scenes.append({"line": ln, "prompt": sc["prompt"]})
+            scenes.append({"line": ln, "prompt": sc["prompt"],
+                           "fx": {k: sc.get(k) for k in ("particles", "fog", "action", "light") if k in sc}})
             last = ln
     if len(scenes) < 4:
         raise ValueError(f"El LLM devolvió solo {len(scenes)} escenas válidas")

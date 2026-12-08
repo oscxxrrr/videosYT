@@ -12,8 +12,8 @@ story:
   parts_per_week: 7            # lunes = Parte 1 ... domingo = Parte 7
   min_words: 260               # 260-290 palabras ≈ 1:45-2:00 de narración
   max_words: 290
-  dialogue_min_words: 200      # en modo diálogo hay pausas entre frases: algo menos de texto (~1,85 palabras/s)
-  dialogue_max_words: 225
+  dialogue_min_words: 215      # en modo diálogo hay pausas entre frases: algo menos de texto (~1,85 palabras/s)
+  dialogue_max_words: 245
   mode: dialogue               # dialogue = solo voces de personajes (sin narrador) | narration = un narrador
   spoken_intro: true           # (solo modo narration) la voz dice "<Título>. Parte X." al principio
   max_catchup: 1               # si se saltó un día, cuántas partes atrasadas sube además de la de hoy
@@ -75,6 +75,16 @@ video:
   tail_s: 0.8                  # segundos extra de imagen al final
   music_dir: assets/music      # pon aquí mp3 libres de derechos (opcional); se elige uno al azar
   music_volume: 0.10
+
+effects:                       # movimiento extra gratis (CPU): se eligen solos según lo que pasa en cada escena
+  enabled: true
+  particles: true              # brasas, nieve, lluvia, chispas mágicas o polvo flotando
+  fog: true                    # niebla que se desplaza (bosques, cuevas, noche...)
+  flicker: true                # parpadeo de luz (fuego, magia, tormenta)
+  shake: true                  # temblor de cámara en escenas de acción
+  shake_px: 7
+  breathing: true              # los personajes "respiran" (necesita el mapa de profundidad)
+  breathing_amount: 0.012
 
 subtitles:
   font_file: assets/fonts/LuckiestGuy-Regular.ttf

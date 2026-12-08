@@ -89,7 +89,8 @@ def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> st
     tail = cfg["video"].get("tail_s", 0.8)
     subs = build_ass(words, cfg, title, part, total, dur + tail, work / "subs.ass")
     video = render_video(images, depths, starts, audio, subs, dur, cfg, work / "video.mp4",
-                         seed=story["seed"] + part)
+                         seed=story["seed"] + part, prompts=[sc.get("prompt", "") for sc in scenes],
+                         fx_choices=[sc.get("fx") for sc in scenes])
 
     if not upload:
         log.info("Modo prueba: vídeo NO subido → %s", video)

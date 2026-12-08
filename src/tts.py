@@ -171,8 +171,10 @@ def synthesize_dialogue(lines: list[dict], characters: list[dict], cfg: dict,
 
     out_path = out_dir / "voice.wav"
     factor = 1.0
-    if not (t["min_seconds"] <= dur <= t["max_seconds"]):
-        factor = max(0.85, min(1.25, dur / t["target_seconds"]))
+    if dur < t["min_seconds"]:  # solo lo justo para entrar en el rango: la voz conserva su ritmo natural
+        factor = max(0.9, dur / t["min_seconds"])
+    elif dur > t["max_seconds"]:
+        factor = min(1.2, dur / t["max_seconds"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-filter:a", f"atempo={factor:.4f}", str(out_path)],
                    check=True)
     if factor != 1.0:
