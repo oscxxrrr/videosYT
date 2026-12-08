@@ -2,10 +2,10 @@ name: Short diario
 
 on:
   schedule:
-    # GitHub usa hora UTC. 16:30 UTC = 17:30 en Espa├▒a (invierno) / 18:30 (verano).
-    # El v├¡deo tarda ~15-25 min en generarse y GitHub puede retrasar el inicio unos minutos.
+    # GitHub usa hora UTC. 16:30 UTC = 17:30 en España (invierno) / 18:30 (verano).
+    # El vídeo tarda ~15-25 min en generarse y GitHub puede retrasar el inicio unos minutos.
     - cron: "30 16 * * *"
-    # Reintento autom├ítico: si la ejecuci├│n anterior fall├│, esta la completa (si no, no hace nada).
+    # Reintento automático: si la ejecución anterior falló, esta la completa (si no, no hace nada).
     - cron: "30 19 * * *"
   workflow_dispatch:
     inputs:
@@ -42,7 +42,7 @@ jobs:
       - name: Instalar FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
-      - name: Cach├® del modelo de profundidad
+      - name: Caché del modelo de profundidad
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -75,7 +75,7 @@ jobs:
             python -m src.main run
           fi
 
-      - name: Guardar v├¡deo como artefacto (7 d├¡as)
+      - name: Guardar vídeo como artefacto (7 días)
         if: always()
         uses: actions/upload-artifact@v4
         with:

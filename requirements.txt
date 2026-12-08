@@ -1,0 +1,10 @@
+edge-tts>=7.0
+requests>=2.31
+numpy>=1.26
+opencv-python-headless>=4.9
+pillow>=10.0
+pyyaml>=6.0
+python-dotenv>=1.0
+google-api-python-client>=2.120
+google-auth-oauthlib>=1.2
+google-auth>=2.28

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+secrets/
+output/
+data/.lock
+data/state_test.json
+*.tmp
+*:Zone.Identifier

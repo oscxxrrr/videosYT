@@ -1,0 +1,74 @@
+# ============================================================
+#  Configuración del generador diario de YouTube Shorts
+#  (las claves secretas NO van aquí: van en .env o en GitHub Secrets)
+# ============================================================
+
+timezone: Europe/Madrid        # zona horaria para decidir "qué día es hoy"
+
+story:
+  genre: "fantasía y aventura épica"
+  audience: "público general (jóvenes y adultos), nada infantil ni sangriento"
+  language: "español de España"
+  parts_per_week: 7            # lunes = Parte 1 ... domingo = Parte 7
+  min_words: 260               # 260-290 palabras ≈ 1:45-2:00 de narración
+  max_words: 290
+  spoken_intro: true           # la voz dice "<Título>. Parte X." al principio
+  max_catchup: 1               # si se saltó un día, cuántas partes atrasadas sube además de la de hoy
+
+llm:
+  order: [gemini, groq]        # se prueba en este orden; si uno falla pasa al siguiente
+  gemini_models: ["gemini-flash-latest", "gemini-2.5-flash"]
+  groq_models: ["llama-3.3-70b-versatile"]
+  temperature: 0.9
+
+tts:
+  voice: es-ES-AlvaroNeural    # otras: es-ES-ElviraNeural, es-MX-JorgeNeural, es-MX-DaliaNeural
+  min_seconds: 105             # 1:45
+  max_seconds: 120             # 2:00
+  target_seconds: 112
+
+visual:
+  scenes: 12                   # nº de imágenes por vídeo (~9-10 s cada una)
+  style: >-
+    3D animated feature film still, stylized characters with expressive faces and big eyes,
+    high quality CGI render, soft global illumination, cinematic rim lighting, volumetric light rays,
+    vibrant saturated colors, depth of field, highly detailed environment, epic fantasy adventure mood,
+    vertical composition
+  negative: "text, letters, watermark, logo, signature, blurry, deformed hands, extra limbs, photo, realistic"
+  image_width: 768
+  image_height: 1344
+  providers: [pollinations, huggingface]   # huggingface solo se usa si hay HF_TOKEN
+  pollinations_url: "https://image.pollinations.ai/prompt/{prompt}"
+  pollinations_model: flux
+  pollinations_min_interval_s: 16          # sin token el límite es ~1 imagen cada 15 s; con token puedes bajarlo a 6
+  huggingface_url: "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+  parallax: true                            # efecto 3D de profundidad (necesita torch + transformers)
+  depth_model: depth-anything/Depth-Anything-V2-Small-hf
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 21
+  preset: veryfast
+  crossfade_s: 0.45
+  tail_s: 0.8                  # segundos extra de imagen al final
+  music_dir: assets/music      # pon aquí mp3 libres de derechos (opcional); se elige uno al azar
+  music_volume: 0.10
+
+subtitles:
+  font_file: assets/fonts/LuckiestGuy-Regular.ttf
+  font_name: "Luckiest Guy"
+  font_size: 92
+  max_words_per_line: 3
+  y_position: 1280             # altura de los subtítulos (0 = arriba, 1920 = abajo)
+  highlight_color: "&H0000E5FF"   # formato ASS (&HAABBGGRR): amarillo
+
+youtube:
+  privacy: public              # public | unlisted | private  (sin auditoría, YouTube lo fuerza a private)
+  category_id: "1"             # 1 = Cine y animación
+  made_for_kids: false
+  synthetic_media: false       # contenido de fantasía animado: no es "realista"
+  playlist_per_story: true     # crea una lista de reproducción por historia
+  base_tags: ["shorts", "historias", "fantasia", "aventura", "cuentos", "animacion", "historia por partes"]
+  hashtags: ["#Shorts", "#Historias", "#Fantasía"]
