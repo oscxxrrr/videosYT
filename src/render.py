@@ -121,10 +121,56 @@ class SceneAnimator:
         return self.fx.apply(out, t_abs) if self.fx is not None else out
 
 
+class ClipAnimator:
+    """Escena animada con IA: reproduce el clip y, cuando termina, sigue desde su último
+    fotograma con un zoom suave (sin saltos), siempre con los efectos de la escena encima."""
+
+    def __init__(self, clip: Path, W: int, H: int, fx, start: float, span: float):
+        self.W, self.H, self.fx, self.start, self.span = W, H, fx, start, span
+        cap = cv2.VideoCapture(str(clip))
+        self.fps = cap.get(cv2.CAP_PROP_FPS) or 16.0
+        self.frames: list[np.ndarray] = []
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            self.frames.append(self._cover(f))
+        cap.release()
+        if len(self.frames) < 4:
+            raise RuntimeError(f"clip inválido: {clip}")
+        self.dur = len(self.frames) / self.fps
+
+    def _cover(self, f: np.ndarray) -> np.ndarray:
+        scale = max(self.W / f.shape[1], self.H / f.shape[0])
+        r = cv2.resize(f, None, fx=scale, fy=scale, interpolation=cv2.INTER_LANCZOS4)
+        y0, x0 = (r.shape[0] - self.H) // 2, (r.shape[1] - self.W) // 2
+        r = r[y0:y0 + self.H, x0:x0 + self.W]
+        # el clip viene a baja resolución: un poco de nitidez tras ampliarlo
+        blur = cv2.GaussianBlur(r, (0, 0), 1.2)
+        return cv2.addWeighted(r, 1.35, blur, -0.35, 0)
+
+    def frame(self, p: float, t_abs: float = 0.0) -> np.ndarray:
+        tau = max(0.0, t_abs - self.start)
+        if tau < self.dur:
+            x = tau * self.fps  # mezcla entre fotogramas vecinos: 16 fps → 30 fps sin tirones
+            i = min(int(x), len(self.frames) - 1)
+            j = min(i + 1, len(self.frames) - 1)
+            a = x - int(x)
+            out = cv2.addWeighted(self.frames[i], 1 - a, self.frames[j], a, 0) if j != i else self.frames[i].copy()
+        else:
+            q = _ease((tau - self.dur) / max(0.5, self.span - self.dur))
+            z = 1.0 + 0.07 * q
+            w, h = int(self.W / z), int(self.H / z)
+            x0, y0 = (self.W - w) // 2, (self.H - h) // 2
+            out = cv2.resize(self.frames[-1][y0:y0 + h, x0:x0 + w], (self.W, self.H), interpolation=cv2.INTER_LINEAR)
+        return self.fx.apply(out, t_abs) if self.fx is not None else out
+
+
 # ----------------------------------------------------------------------
 def render_video(image_paths: list[Path], depths: list, starts: list[float], audio: Path,
                  subs: Path, duration: float, cfg: dict, out_path: Path, seed: int,
-                 prompts: list[str] | None = None, fx_choices: list[dict] | None = None) -> Path:
+                 prompts: list[str] | None = None, fx_choices: list[dict] | None = None,
+                 clips: dict[int, Path] | None = None) -> Path:
     from .effects import SceneFX
     v = cfg["video"]
     W, H, fps = v["width"], v["height"], v["fps"]
@@ -144,6 +190,15 @@ def render_video(image_paths: list[Path], depths: list, starts: list[float], aud
         fx = SceneFX(prompts[i], W, H, rng, fx_cfg, choice) if fx_cfg.get("enabled", True) else None
         if fx is not None:
             log.info("Escena %d: efectos %s", i + 1, ", ".join(fx.names))
+        clip = (clips or {}).get(i)
+        if clip is not None:
+            try:
+                span_i = (starts[i + 1] if i + 1 < n_sc else total) - starts[i] + xfade
+                animators.append(ClipAnimator(clip, W, H, fx, starts[i], span_i))
+                log.info("Escena %d: clip animado con IA", i + 1)
+                continue
+            except Exception as e:
+                log.warning("Escena %d: no se pudo usar el clip (%s); va con efectos", i + 1, e)
         animators.append(SceneAnimator(cv2.imread(str(p)), d, W, H, rng, fx))
     ends = starts[1:] + [total]
 

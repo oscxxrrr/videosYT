@@ -86,6 +86,15 @@ effects:                       # movimiento extra gratis (CPU): se eligen solos 
   breathing: true              # los personajes "respiran" (necesita el mapa de profundidad)
   breathing_amount: 0.012
 
+animation:                     # escenas animadas con IA (imagen → vídeo) en un Space gratuito de Hugging Face
+  enabled: true                # necesita el secreto HF_TOKEN
+  space: zerogpu-aoti/wan2-2-fp8da-aoti-faster
+  api_name: /generate_video
+  scenes: [first, last]        # qué escenas animar: first, last, un número (0 = primera) o all
+  max_clips: 2                 # cuenta gratis ≈ 2 clips/día. Con Hugging Face PRO: pon scenes: [all] y max_clips: 12
+  clip_seconds: 3.5
+  steps: 6
+
 subtitles:
   font_file: assets/fonts/LuckiestGuy-Regular.ttf
   font_name: "Luckiest Guy"

@@ -85,12 +85,14 @@ def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> st
         audio, words, dur = synthesize(prefix + ch["text"], cfg, work)
         starts = scene_timings(scenes, words, dur, count_words(prefix))
     images = ImageGenerator(cfg).generate(story, scenes, work)
+    from .animate import animate_scenes
+    clips = animate_scenes(images, scenes, cfg, work)  # escenas clave animadas con IA (si hay cuota)
     depths = depth_maps(images, cfg)
     tail = cfg["video"].get("tail_s", 0.8)
     subs = build_ass(words, cfg, title, part, total, dur + tail, work / "subs.ass")
     video = render_video(images, depths, starts, audio, subs, dur, cfg, work / "video.mp4",
                          seed=story["seed"] + part, prompts=[sc.get("prompt", "") for sc in scenes],
-                         fx_choices=[sc.get("fx") for sc in scenes])
+                         fx_choices=[sc.get("fx") for sc in scenes], clips=clips)
 
     if not upload:
         log.info("Modo prueba: vídeo NO subido → %s", video)
