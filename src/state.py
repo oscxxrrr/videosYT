@@ -44,7 +44,8 @@ class State:
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8")
         os.replace(tmp, self.path)
-        if commit_message and os.getenv("STATE_GIT_PUSH") == "1":
+        # Solo el estado real se guarda en el repo; el de pruebas (state_test.json) es local.
+        if commit_message and os.getenv("STATE_GIT_PUSH") == "1" and self.path == STATE_PATH:
             git_push_state(self.path, commit_message)
 
 
