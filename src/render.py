@@ -122,11 +122,13 @@ class SceneAnimator:
 
 
 class ClipAnimator:
-    """Escena animada con IA: reproduce el clip y, cuando termina, sigue desde su último
-    fotograma con un zoom suave (sin saltos), siempre con los efectos de la escena encima."""
+    """Escena animada con IA. Modo "pingpong": el clip va hacia delante y hacia atrás durante
+    toda la escena (con un zoom lento encima), así el movimiento dura la escena entera.
+    Modo "hold": reproduce el clip una vez y sigue desde su último fotograma con zoom suave.
+    Siempre con los efectos de la escena encima."""
 
-    def __init__(self, clip: Path, W: int, H: int, fx, start: float, span: float):
-        self.W, self.H, self.fx, self.start, self.span = W, H, fx, start, span
+    def __init__(self, clip: Path, W: int, H: int, fx, start: float, span: float, loop: str = "pingpong"):
+        self.W, self.H, self.fx, self.start, self.span, self.loop = W, H, fx, start, span, loop
         cap = cv2.VideoCapture(str(clip))
         self.fps = cap.get(cv2.CAP_PROP_FPS) or 16.0
         self.frames: list[np.ndarray] = []
@@ -151,7 +153,22 @@ class ClipAnimator:
 
     def frame(self, p: float, t_abs: float = 0.0) -> np.ndarray:
         tau = max(0.0, t_abs - self.start)
-        if tau < self.dur:
+        if self.loop == "pingpong":
+            n = len(self.frames)
+            period = 2 * (n - 1)
+            x = (tau * self.fps) % period
+            if x > n - 1:
+                x = period - x  # tramo de vuelta
+            i = min(int(x), n - 1)
+            j = min(i + 1, n - 1)
+            a = x - i
+            out = cv2.addWeighted(self.frames[i], 1 - a, self.frames[j], a, 0) if j != i else self.frames[i].copy()
+            z = 1.0 + 0.06 * _ease(min(1.0, tau / max(0.5, self.span)))  # zoom lento: disimula el cambio de sentido
+            if z > 1.001:
+                w, h = int(self.W / z), int(self.H / z)
+                x0, y0 = (self.W - w) // 2, (self.H - h) // 2
+                out = cv2.resize(out[y0:y0 + h, x0:x0 + w], (self.W, self.H), interpolation=cv2.INTER_LINEAR)
+        elif tau < self.dur:
             x = tau * self.fps  # mezcla entre fotogramas vecinos: 16 fps → 30 fps sin tirones
             i = min(int(x), len(self.frames) - 1)
             j = min(i + 1, len(self.frames) - 1)
@@ -194,7 +211,8 @@ def render_video(image_paths: list[Path], depths: list, starts: list[float], aud
         if clip is not None:
             try:
                 span_i = (starts[i + 1] if i + 1 < n_sc else total) - starts[i] + xfade
-                animators.append(ClipAnimator(clip, W, H, fx, starts[i], span_i))
+                animators.append(ClipAnimator(clip, W, H, fx, starts[i], span_i,
+                                                cfg.get("animation", {}).get("clip_loop", "pingpong")))
                 log.info("Escena %d: clip animado con IA", i + 1)
                 continue
             except Exception as e:

@@ -93,6 +93,7 @@ animation:                     # escenas animadas con IA (imagen → vídeo) en 
   scenes: [first, last]        # qué escenas animar: first, last, un número (0 = primera) o all
   max_clips: 2                 # cuenta gratis ≈ 2 clips/día. Con Hugging Face PRO: pon scenes: [all] y max_clips: 12
   clip_seconds: 3.5
+  clip_loop: pingpong          # pingpong: el clip va y vuelve toda la escena | hold: una vez y luego zoom
   steps: 6
 
 subtitles:
