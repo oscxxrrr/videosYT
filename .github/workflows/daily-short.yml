@@ -21,7 +21,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Días sin publicación automática (fecha de España, AAAA-MM-DD, separadas por espacios).
+  # Solo afecta a la ejecución programada; "Run workflow" a mano funciona siempre.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.d.outputs.run }}
+    steps:
+      - id: d
+        env:
+          SKIP_DATES: "2026-12-11"
+        run: |
+          today=$(TZ=Europe/Madrid date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [[ " $SKIP_DATES " == *" $today "* ]]; then
+            echo "Hoy ($today) está en SKIP_DATES: no se publica."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   short:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
