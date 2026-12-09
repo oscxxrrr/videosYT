@@ -31,6 +31,19 @@ Música de fondo opcional: deja mp3 libres de derechos en `assets/music/` (p. ej
 | YT_TOKEN_JSON | sí | contenido de `secrets/token.json` |
 | HF_TOKEN | opcional | huggingface.co (respaldo de imágenes) |
 | TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID | opcional | avisos de éxito/error |
+| TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET | opcional | developers.tiktok.com → tu app |
+| TIKTOK_REFRESH_TOKEN | opcional | contenido de `secrets/tiktok_refresh_token.txt` |
+
+## TikTok (opcional)
+1. GitHub → Settings → Pages → Source: *Deploy from a branch*, rama `main`, carpeta `/docs`.
+   Publica la web de la app en https://oscxxrrr.github.io/videosYT/ (inicio, privacidad, términos y callback).
+2. developers.tiktok.com → crea una app con los productos **Login Kit** y **Content Posting API**
+   (scopes `user.info.basic`, `video.upload`, `video.publish`), plataforma Web, redirect URI
+   `https://oscxxrrr.github.io/videosYT/callback.html`. Envíala a revisión.
+3. Pon `TIKTOK_CLIENT_KEY` y `TIKTOK_CLIENT_SECRET` en `.env` y ejecuta `python -m src.auth_tiktok`.
+4. Copia los 3 secretos `TIKTOK_*` a GitHub. Modo (`tiktok.mode` en config.yaml): `inbox` = borrador en tu
+   TikTok que publicas tú; `direct` = se publica solo (privado hasta que TikTok audite la app).
+   El permiso dura 365 días: repite el paso 3 una vez al año.
 
 ## Límites gratuitos a vigilar
 - Gemini/Groq: límites diarios por modelo (el bot hace ~3-6 llamadas/día: sobra).

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Autorización de TikTok – shortMC Publisher</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Autorización de TikTok</h1>
+<div class="box" id="ok" hidden>
+<p>✅ Autorizado. Copia este código y pégalo en la terminal (caduca en unos minutos):</p>
+<p><code id="code"></code></p>
+<button id="copy">Copiar código</button> <span id="copied"></span>
+</div>
+<div class="box" id="err" hidden><p>❌ No se autorizó: <code id="msg"></code></p><p>Vuelve a la terminal y repite el proceso.</p></div>
+<p id="none">Esta página solo muestra el código de autorización de TikTok.</p>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get("code"), error = q.get("error");
+if (code) {
+  document.getElementById("none").hidden = true;
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").textContent = code;
+  document.getElementById("copy").onclick = async () => {
+    await navigator.clipboard.writeText(code);
+    document.getElementById("copied").textContent = "¡Copiado!";
+  };
+} else if (error) {
+  document.getElementById("none").hidden = true;
+  document.getElementById("err").hidden = false;
+  document.getElementById("msg").textContent = error + " " + (q.get("error_description") || "");
+}
+</script>
+</body></html>

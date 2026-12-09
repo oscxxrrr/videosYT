@@ -112,3 +112,13 @@ youtube:
   playlist_per_story: true     # crea una lista de reproducción por historia
   base_tags: ["shorts", "historias", "fantasia", "aventura", "cuentos", "animacion", "historia por partes"]
   hashtags: ["#Shorts", "#Historias", "#Fantasía"]
+
+tiktok:
+  enabled: true                # solo actúa si existen los secretos TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET y TIKTOK_REFRESH_TOKEN
+  mode: inbox                  # inbox: llega como borrador a tu TikTok y lo publicas tú (puede ser público)
+                               # direct: se publica solo (PRIVADO hasta que TikTok audite la app; luego público)
+  privacy: PUBLIC_TO_EVERYONE  # en modo direct; si TikTok no lo permite aún, se usa SELF_ONLY (privado)
+  ai_label: true               # marca el vídeo como "contenido generado por IA" (TikTok lo exige)
+  cover_ms: 1500               # fotograma de portada (milisegundos)
+  redirect_uri: "https://oscxxrrr.github.io/videosYT/callback.html"
+  hashtags: ["#historias", "#fantasia", "#cuentos", "#animacion", "#parati"]

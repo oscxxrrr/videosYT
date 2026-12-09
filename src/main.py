@@ -113,7 +113,30 @@ def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> st
     if playlist_id:
         youtube.add_to_playlist(playlist_id, video_id)
     notify.send(f"✅ Subido: {meta['title']}\nhttps://youtube.com/shorts/{video_id}")
+    publish_tiktok(state, cfg, story, part, video, meta)
     return video_id
+
+
+def publish_tiktok(state: State, cfg: dict, story: dict, part: int, video, meta: dict) -> None:
+    """Sube también a TikTok. Si falla, avisa pero no estropea la publicación en YouTube."""
+    from . import tiktok
+    if not cfg.get("tiktok", {}).get("enabled", False):
+        return
+    if not tiktok.configured():
+        log.info("TikTok activado pero sin claves (TIKTOK_*): se omite")
+        return
+    ch = story["chapters"][str(part)]
+    if ch.get("tiktok_publish_id"):
+        return
+    try:
+        res = tiktok.upload(video, meta, cfg)
+        ch.update(tiktok_publish_id=res["publish_id"], tiktok_status=res["status"])
+        state.save(f"{story['title']}: parte {part} en TikTok")
+        how = "como borrador en tu bandeja de TikTok" if res["mode"] == "inbox" else f"({res['privacy']})"
+        notify.send(f"🎵 TikTok: parte {part} subida {how}")
+    except Exception as e:
+        log.error("No se pudo subir a TikTok: %s", e)
+        notify.send(f"⚠️ YouTube OK, pero TikTok falló:\n{e}")
 
 
 def cleanup_outputs(keep: int = 4) -> None:
