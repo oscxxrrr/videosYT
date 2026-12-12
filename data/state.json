@@ -132,7 +132,167 @@
           "text": "Kael: ¡Si las nubes nos engullen, el reino flotante caerá para siempre! ¡Capitana Valeria, debemos llegar al altar del templo ya!\nCapitana Valeria: ¡Te abro paso entre la tormenta, Kael! El Sabio Orion nos aguarda junto al Núcleo Celestial.\nSabio Orion: ¡Rápido, joven tejedor! Canaliza tus hilos de luz estelar en la forja sagrada antes de que caiga la noche.\nKael: ¡Siento la luz fluyendo por mis dedos! ¡El Núcleo está respondiendo, el brillo está volviendo a las islas!\nMalakor: ¡Qué ilusión tan absurda! ¡Esa chispa de vida le pertenece a mis sombras!\nCapitana Valeria: ¡Cuidado! ¡Malakor ha atravesado el santuario y acaba de destrozar la barrera protectora!\nSabio Orion: ¡Resiste, Valeria! ¡Kael, no rompas el trance del tejido o el reino colapsará!\nMalakor: ¡Tarde, anciano! ¡Me llevo el Núcleo Celestial!\nKael: ¡No! ¡Ha arrancado el Núcleo de la forja de un manotazo!\nCapitana Valeria: ¡Todo el templo se tambalea! ¡Los puentes de luz estelar se están desintegrando bajo nuestros pies!\nSabio Orion: ¡La fuerza de gravedad ha caído! ¡La isla flotante se derrumba hacia el abismo!\nMalakor: ¡Zozobrad en la penumbra eterna mientras contemplo vuestra caída desde los cielos!\nCapitana Valeria: ¡Kael, agárrate a los pilares! ¡El suelo bajo tus pies acaba de romper!\nKael: ¡El suelo se desmorona! ¡Estoy cayendo al vacío sin fondo!\nSabio Orion: ¡Lanza tus hilos de luz, Kael! ¡Busca algo a lo que engancharte!\nKael: ¡Mis hilos no encuentran nada! ¡La oscuridad lo está devorando todo y no veo a nadie!\nCapitana Valeria: ¡Kael! ¡Sujétate a mi lanza!\nKael: ¡No llego, Capitana! ¡Me hundo en la nada absoluta!",
           "summary": "Kael y la Capitana Valeria alcanzan el templo donde el Sabio Orion custodia la forja. Justo cuando Kael logra encender el Núcleo Celestial, el malvado Malakor destruye la barrera protectora y roba el artefacto. La falta de energía provoca el colapso total de la isla y los puentes estelares, dejando a Kael cayendo al vacío cósmico mientras las sombras engullen el reino.",
           "words": 237,
-          "written_on": "2026-12-12"
+          "written_on": "2026-12-12",
+          "plan": {
+            "scenes": [
+              {
+                "line": 0,
+                "prompt": "Low-angle wide shot in a 3D animated fantasy movie style. Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) looks urgent and points panic-stricken toward a distant temple altar. Standing beside him is Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape). Floating islands, bioluminescent golden light bridges, dramatic sunset clouds, and ethereal aurora borealis in the background.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Si las nubes nos engullen, el reino flotante caerá para siempre! ¡Capitana Valeria, debemos llegar al altar del templo ya!",
+                "words": 20
+              },
+              {
+                "line": 1,
+                "prompt": "Dynamic medium shot, 3D animation style. Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) brandishes her sky-guard spear courageously to lead the way through stormy wind currents, protecting Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) near soaring crystalline towers.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Te abro paso entre la tormenta, Kael! El Sabio Orion nos aguarda junto al Núcleo Celestial.",
+                "words": 16
+              },
+              {
+                "line": 2,
+                "prompt": "Over-the-shoulder medium shot, 3D animated film. Sabio Orion (Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts) gestures urgently next to a glowing sacred forge where the radiant Celestial Core rests. Atmospheric crystalline architecture surrounded by glowing sky bridges.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Rápido, joven tejedor! Canaliza tus hilos de luz estelar en la forja sagrada antes de que caiga la noche.",
+                "words": 19
+              },
+              {
+                "line": 3,
+                "prompt": "Close-up shot, 3D animated movie style. Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) concentrates deeply with illuminated expression, magical glowing threads of starlight weaving from his fingers into the sacred forge as golden energy begins to shine brighter.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Siento la luz fluyendo por mis dedos! ¡El Núcleo está respondiendo, el brillo está volviendo a las islas!",
+                "words": 18
+              },
+              {
+                "line": 4,
+                "prompt": "High-angle full shot, 3D animated movie. Malakor (Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons) emerges menacingly from swirling dark shadows into the sacred sanctuary, casting dark magical wisps.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Qué ilusión tan absurda! ¡Esa chispa de vida le pertenece a mis sombras!",
+                "words": 13
+              },
+              {
+                "line": 5,
+                "prompt": "Epic wide action shot, 3D animation style. Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) steps forward protectively as a protective magical barrier shatters into sparkling blue shards in front of Sabio Orion (Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts).",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Cuidado! ¡Malakor ha atravesado el santuario y acaba de destrozar la barrera protectora! ¡Resiste, Valeria! ¡Kael, no rompas el trance del tejido o el reino colapsará!",
+                "words": 26
+              },
+              {
+                "line": 7,
+                "prompt": "Dynamic medium shot, 3D animated movie. Malakor (Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons) violently snatches the glowing Celestial Core out of the forge with an obsidian gauntlet. Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) recoils in shock.",
+                "fx": {
+                  "particles": "embers",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Tarde, anciano! ¡Me llevo el Núcleo Celestial! ¡No! ¡Ha arrancado el Núcleo de la forja de un manotazo!",
+                "words": 18
+              },
+              {
+                "line": 9,
+                "prompt": "Dramatic wide shot, 3D animation style. The high-fantasy floating island quakes violently, and bioluminescent golden light bridges crumble and disintegrate into floating dust. Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) struggles to maintain her footing on cracking stone ground.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Todo el templo se tambalea! ¡Los puentes de luz estelar se están desintegrando bajo nuestros pies!",
+                "words": 16
+              },
+              {
+                "line": 10,
+                "prompt": "Low-angle medium shot, 3D animated film. Sabio Orion (Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts) grips his astronomical staff with horror as massive temple stones break apart, floating unnaturally upward as gravity fails over the sky abyss.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡La fuerza de gravedad ha caído! ¡La isla flotante se derrumba hacia el abismo!",
+                "words": 14
+              },
+              {
+                "line": 11,
+                "prompt": "Low-angle wide shot, 3D animated movie. Malakor (Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons) levitates triumphantly in the air holding the stolen glowing Celestial Core, laughing sinisterly as darkness sweeps across the collapsing sky kingdom.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Zozobrad en la penumbra eterna mientras contemplo vuestra caída desde los cielos! ¡Kael, agárrate a los pilares! ¡El suelo bajo tus pies acaba de romper!",
+                "words": 25
+              },
+              {
+                "line": 13,
+                "prompt": "Dramatic vertical medium shot, 3D animation style. Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) tumbles into the deep endless abyss below the clouds, desperately shooting thin golden light threads into empty darkness.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡El suelo se desmorona! ¡Estoy cayendo al vacío sin fondo! ¡Lanza tus hilos de luz, Kael! ¡Busca algo a lo que engancharte! ¡Mis hilos no encuentran nada! ¡La oscuridad lo está devorando todo y no veo a nadie!",
+                "words": 38
+              },
+              {
+                "line": 16,
+                "prompt": "High angle close-up shot, 3D animated movie. Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) reaches out frantically over a broken cliff edge, extending her spear down to Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) who reaches back while sinking into the dark void.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Kael! ¡Sujétate a mi lanza! ¡No llego, Capitana! ¡Me hundo en la nada absoluta!",
+                "words": 14
+              }
+            ],
+            "hook": "¡El reino flotante se derrumba!",
+            "description": "El Núcleo Celestial ha sido robado por el malvado Malakor y la gravedad de las islas flotantes ha colapsado. Kael y sus compañeros luchan desesperadamente mientras el mundo se desmorona bajo sus pies. ¿Podrán sobrevivir a la caída al vacío?",
+            "tags": [
+              "animacion 3d",
+              "fantasia epica",
+              "islas flotantes",
+              "aurora boreal",
+              "kael tejedor",
+              "shorts de fantasia",
+              "aventura epica",
+              "cine de animacion"
+            ]
+          }
         }
       },
       "playlist_id": null
