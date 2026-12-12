@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "2026-12-12",
+      "title": "El Último Tejedor de Auroras",
+      "start_date": "2026-12-12",
+      "total_parts": 2,
+      "seed": 1417727024,
+      "bible": {
+        "title": "El Último Tejedor de Auroras",
+        "logline": "Un joven tejedor de estrellas debe encender el Núcleo Celestial antes de que el tirano de las sombras sumerja el reino flotante en el abismo eterno.",
+        "world": "Un archipiélago de islas flotantes suspendidas sobre un mar de nubes luminosas, conectadas por puentes de luz estelar. El tono es épico y místico, lleno de peligro celestial y maravilla visual.",
+        "visual_world": "Floating islands in a high-fantasy sky setting, bioluminescent golden light bridges, soaring crystalline towers, dramatic sunset clouds, ethereal aurora borealis in the background, epic scale, vivid colors.",
+        "characters": [
+          {
+            "name": "Kael",
+            "role": "Tejedor de Estrellas y héroe",
+            "personality": "Determinado, valiente y compasivo",
+            "voice": "chico",
+            "visual": "Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots.",
+            "pitch_offset": 0
+          },
+          {
+            "name": "Capitana Valeria",
+            "role": "Guardiana Celestial",
+            "personality": "Disciplinada, leal y pragmática",
+            "voice": "mujer",
+            "visual": "Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape.",
+            "pitch_offset": 0
+          },
+          {
+            "name": "Sabio Orion",
+            "role": "Guardián de la Forja Celestial",
+            "personality": "Sabio, sereno y mentor",
+            "voice": "anciano",
+            "visual": "Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts.",
+            "pitch_offset": 0
+          },
+          {
+            "name": "Malakor",
+            "role": "Soberano de las Sombras",
+            "personality": "Cruel, ambicioso y despiadado",
+            "voice": "villano",
+            "visual": "Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons.",
+            "pitch_offset": 0
+          }
+        ],
+        "outline": [
+          "Kael, junto a la Capitana Valeria, alcanza el templo del Sabio Orion para encender el Núcleo Celestial que sostiene las islas flotantes. Justo cuando el ritual alcanza su clímax, el tirano Malakor irrumpe, destruye la barrera protectora, roba el Núcleo y hace colapsar la isla, dejando a Kael suspendido en el vacío mientras la oscuridad engulle el cielo.",
+          "Usando sus hilos de luz, Kael salva a sus aliados y se lanza en una persecución sobre los escombros flotantes. Con el apoyo táctico de Valeria y los cantos ancestrales de Orion, Kael logra arrebatarle el Núcleo a Malakor, fusionando su propia magia luminosa para restaurarlo; la explosión de luz desintegra al villano y crea una aurora eterna que estabiliza el mundo para siempre."
+        ],
+        "ending": "Las islas flotantes quedan unidas por un cielo de auroras perpetuas. Kael es nombrado Gran Tejedor del Reino y, junto a Valeria y Orion, promete defender la luz celestina por toda la eternidad."
+      },
+      "chapters": {},
+      "playlist_id": null
+    }
+  ]
+}
