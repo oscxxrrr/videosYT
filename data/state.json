@@ -52,7 +52,89 @@
         ],
         "ending": "Las islas flotantes quedan unidas por un cielo de auroras perpetuas. Kael es nombrado Gran Tejedor del Reino y, junto a Valeria y Orion, promete defender la luz celestina por toda la eternidad."
       },
-      "chapters": {},
+      "chapters": {
+        "1": {
+          "part": 1,
+          "lines": [
+            {
+              "speaker": "Kael",
+              "text": "¡Si las nubes nos engullen, el reino flotante caerá para siempre! ¡Capitana Valeria, debemos llegar al altar del templo ya!"
+            },
+            {
+              "speaker": "Capitana Valeria",
+              "text": "¡Te abro paso entre la tormenta, Kael! El Sabio Orion nos aguarda junto al Núcleo Celestial."
+            },
+            {
+              "speaker": "Sabio Orion",
+              "text": "¡Rápido, joven tejedor! Canaliza tus hilos de luz estelar en la forja sagrada antes de que caiga la noche."
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡Siento la luz fluyendo por mis dedos! ¡El Núcleo está respondiendo, el brillo está volviendo a las islas!"
+            },
+            {
+              "speaker": "Malakor",
+              "text": "¡Qué ilusión tan absurda! ¡Esa chispa de vida le pertenece a mis sombras!"
+            },
+            {
+              "speaker": "Capitana Valeria",
+              "text": "¡Cuidado! ¡Malakor ha atravesado el santuario y acaba de destrozar la barrera protectora!"
+            },
+            {
+              "speaker": "Sabio Orion",
+              "text": "¡Resiste, Valeria! ¡Kael, no rompas el trance del tejido o el reino colapsará!"
+            },
+            {
+              "speaker": "Malakor",
+              "text": "¡Tarde, anciano! ¡Me llevo el Núcleo Celestial!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡No! ¡Ha arrancado el Núcleo de la forja de un manotazo!"
+            },
+            {
+              "speaker": "Capitana Valeria",
+              "text": "¡Todo el templo se tambalea! ¡Los puentes de luz estelar se están desintegrando bajo nuestros pies!"
+            },
+            {
+              "speaker": "Sabio Orion",
+              "text": "¡La fuerza de gravedad ha caído! ¡La isla flotante se derrumba hacia el abismo!"
+            },
+            {
+              "speaker": "Malakor",
+              "text": "¡Zozobrad en la penumbra eterna mientras contemplo vuestra caída desde los cielos!"
+            },
+            {
+              "speaker": "Capitana Valeria",
+              "text": "¡Kael, agárrate a los pilares! ¡El suelo bajo tus pies acaba de romper!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡El suelo se desmorona! ¡Estoy cayendo al vacío sin fondo!"
+            },
+            {
+              "speaker": "Sabio Orion",
+              "text": "¡Lanza tus hilos de luz, Kael! ¡Busca algo a lo que engancharte!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡Mis hilos no encuentran nada! ¡La oscuridad lo está devorando todo y no veo a nadie!"
+            },
+            {
+              "speaker": "Capitana Valeria",
+              "text": "¡Kael! ¡Sujétate a mi lanza!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡No llego, Capitana! ¡Me hundo en la nada absoluta!"
+            }
+          ],
+          "text": "Kael: ¡Si las nubes nos engullen, el reino flotante caerá para siempre! ¡Capitana Valeria, debemos llegar al altar del templo ya!\nCapitana Valeria: ¡Te abro paso entre la tormenta, Kael! El Sabio Orion nos aguarda junto al Núcleo Celestial.\nSabio Orion: ¡Rápido, joven tejedor! Canaliza tus hilos de luz estelar en la forja sagrada antes de que caiga la noche.\nKael: ¡Siento la luz fluyendo por mis dedos! ¡El Núcleo está respondiendo, el brillo está volviendo a las islas!\nMalakor: ¡Qué ilusión tan absurda! ¡Esa chispa de vida le pertenece a mis sombras!\nCapitana Valeria: ¡Cuidado! ¡Malakor ha atravesado el santuario y acaba de destrozar la barrera protectora!\nSabio Orion: ¡Resiste, Valeria! ¡Kael, no rompas el trance del tejido o el reino colapsará!\nMalakor: ¡Tarde, anciano! ¡Me llevo el Núcleo Celestial!\nKael: ¡No! ¡Ha arrancado el Núcleo de la forja de un manotazo!\nCapitana Valeria: ¡Todo el templo se tambalea! ¡Los puentes de luz estelar se están desintegrando bajo nuestros pies!\nSabio Orion: ¡La fuerza de gravedad ha caído! ¡La isla flotante se derrumba hacia el abismo!\nMalakor: ¡Zozobrad en la penumbra eterna mientras contemplo vuestra caída desde los cielos!\nCapitana Valeria: ¡Kael, agárrate a los pilares! ¡El suelo bajo tus pies acaba de romper!\nKael: ¡El suelo se desmorona! ¡Estoy cayendo al vacío sin fondo!\nSabio Orion: ¡Lanza tus hilos de luz, Kael! ¡Busca algo a lo que engancharte!\nKael: ¡Mis hilos no encuentran nada! ¡La oscuridad lo está devorando todo y no veo a nadie!\nCapitana Valeria: ¡Kael! ¡Sujétate a mi lanza!\nKael: ¡No llego, Capitana! ¡Me hundo en la nada absoluta!",
+          "summary": "Kael y la Capitana Valeria alcanzan el templo donde el Sabio Orion custodia la forja. Justo cuando Kael logra encender el Núcleo Celestial, el malvado Malakor destruye la barrera protectora y roba el artefacto. La falta de energía provoca el colapso total de la isla y los puentes estelares, dejando a Kael cayendo al vacío cósmico mientras las sombras engullen el reino.",
+          "words": 237,
+          "written_on": "2026-12-12"
+        }
+      },
       "playlist_id": null
     }
   ]
