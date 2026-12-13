@@ -144,7 +144,7 @@ youtube:
 
 tiktok:
   enabled: true                # solo desde el PC: TIKTOK_CLIENT_KEY/SECRET en .env + secrets/tiktok_token.json
-  mode: direct                 # inbox: llega como borrador a tu TikTok y lo publicas tú (puede ser público)
+  mode: inbox                  # inbox: llega como borrador a tu TikTok y lo publicas tú (puede ser público)
                                # direct: se publica solo en público; si TikTok aún no ha auditado la app, va como borrador
   privacy: PUBLIC_TO_EVERYONE  # en modo direct; si TikTok no lo permite aún, se usa SELF_ONLY (privado)
   ai_label: true               # marca el vídeo como "contenido generado por IA" (TikTok lo exige)
