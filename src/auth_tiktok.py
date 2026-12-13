@@ -3,7 +3,7 @@
 Uso:  python -m src.auth_tiktok
 Necesita TIKTOK_CLIENT_KEY y TIKTOK_CLIENT_SECRET en el archivo .env.
 Genera secrets/tiktok_token.json y secrets/tiktok_refresh_token.txt;
-el contenido de este último se copia a GitHub Secrets (TIKTOK_REFRESH_TOKEN).
+Solo sube a TikTok el PC (GitHub Actions no, porque TikTok cambia el token al renovarlo).
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def main() -> None:
     print(f"\n✅ Cuenta de TikTok autorizada: {name}")
     print(f"✅ Permisos concedidos: {granted}")
     print(f"✅ Guardado en {rt}  (válido {days} días)")
-    print("   Copia su contenido a GitHub → Settings → Secrets → Actions → TIKTOK_REFRESH_TOKEN\n")
+    print("   Listo: el PC subirá a TikTok y guardará solo el token nuevo cada vez que se renueve.\n")
     missing = {"video.publish", "video.upload"} - set(granted.split(","))
     if missing:
         print(f"⚠️  Faltan permisos: {', '.join(missing)} (añade el producto Content Posting API a la app)\n")

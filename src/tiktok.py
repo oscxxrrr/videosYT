@@ -6,8 +6,13 @@ Dos modos (config.yaml → tiktok.mode):
   inbox  → llega a tu app de TikTok como borrador (notificación en la bandeja) y lo publicas
            tú con un par de toques (ahí puedes ponerlo público y añadirle un sonido).
 
-Secretos: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN
-(el refresh token se obtiene una vez con:  python -m src.auth_tiktok).
+Claves: TIKTOK_CLIENT_KEY y TIKTOK_CLIENT_SECRET (en .env) + secrets/tiktok_token.json
+(se obtiene una vez con:  python -m src.auth_tiktok).
+
+TikTok entrega un refresh token NUEVO cada vez que se renueva el permiso y el anterior deja de
+valer. Por eso solo sube a TikTok el PC, que guarda el nuevo en secrets/tiktok_token.json en cada
+renovación. GitHub Actions no puede reescribir sus secretos: si usara TIKTOK_REFRESH_TOKEN,
+invalidaría el token del PC y al día siguiente fallaría (es lo que pasaba).
 """
 from __future__ import annotations
 
@@ -38,10 +43,12 @@ def configured() -> bool:
 
 
 def _refresh_token() -> str | None:
-    tok = env("TIKTOK_REFRESH_TOKEN")
-    if not tok and TOKEN_PATH.exists():
+    # El archivo local va primero: es el que se actualiza en cada renovación.
+    if TOKEN_PATH.exists():
         tok = json.loads(TOKEN_PATH.read_text()).get("refresh_token")
-    return tok
+        if tok:
+            return tok
+    return env("TIKTOK_REFRESH_TOKEN")
 
 
 def _check(r: requests.Response) -> dict:
@@ -58,7 +65,7 @@ def _check(r: requests.Response) -> dict:
 def access_token() -> str:
     refresh = _refresh_token()
     if not refresh:
-        raise TikTokError("Falta TIKTOK_REFRESH_TOKEN. Ejecuta: python -m src.auth_tiktok")
+        raise TikTokError("Falta el permiso de TikTok. Ejecuta: python -m src.auth_tiktok")
     r = requests.post(f"{API}/oauth/token/", timeout=30, data={
         "client_key": env("TIKTOK_CLIENT_KEY"),
         "client_secret": env("TIKTOK_CLIENT_SECRET"),
@@ -69,12 +76,15 @@ def access_token() -> str:
     if "access_token" not in body:
         raise TikTokError(f"No se pudo renovar el permiso de TikTok ({body.get('error', r.status_code)}: "
                           f"{body.get('error_description', '')}). Vuelve a ejecutar: python -m src.auth_tiktok")
-    if body.get("refresh_token") and body["refresh_token"] != refresh:
-        log.warning("TikTok ha emitido un refresh token nuevo: si dentro de un tiempo falla la renovación, "
-                    "repite python -m src.auth_tiktok y actualiza TIKTOK_REFRESH_TOKEN")
-    if TOKEN_PATH.parent.exists() and not env("TIKTOK_REFRESH_TOKEN"):  # uso local: guardar el nuevo
-        TOKEN_PATH.write_text(json.dumps(body))
-        TOKEN_PATH.chmod(0o600)
+    body.setdefault("refresh_token", refresh)
+    if TOKEN_PATH.parent.exists():  # guardar SIEMPRE el vigente: el anterior puede haber dejado de valer
+        tmp = TOKEN_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(body))
+        tmp.chmod(0o600)
+        tmp.replace(TOKEN_PATH)
+    elif body["refresh_token"] != refresh:
+        log.error("TikTok ha emitido un refresh token nuevo y aquí no se puede guardar: "
+                  "el permiso dejará de funcionar. Sube a TikTok solo desde el PC.")
     days = int(body.get("refresh_expires_in", 0)) // 86400
     if 0 < days < 30:
         log.warning("El permiso de TikTok caduca en %d días: repite python -m src.auth_tiktok", days)

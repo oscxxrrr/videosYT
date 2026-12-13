@@ -32,7 +32,7 @@ Música de fondo opcional: deja mp3 libres de derechos en `assets/music/` (p. ej
 | HF_TOKEN | opcional | huggingface.co (respaldo de imágenes) |
 | TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID | opcional | avisos de éxito/error |
 | TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET | opcional | developers.tiktok.com → tu app |
-| TIKTOK_REFRESH_TOKEN | opcional | contenido de `secrets/tiktok_refresh_token.txt` |
+| TIKTOK_REFRESH_TOKEN | no usar | TikTok solo se sube desde el PC (ver PC_SETUP.md) |
 
 ## TikTok (opcional)
 1. GitHub → Settings → Pages → Source: *Deploy from a branch*, rama `main`, carpeta `/docs`.
