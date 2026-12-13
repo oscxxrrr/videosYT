@@ -18,13 +18,13 @@ import shutil
 import subprocess
 import sys
 import time
-import uuid
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
 
+from . import comfy
 from .config import env
 
 log = logging.getLogger("animate")
@@ -145,26 +145,16 @@ def _deadline(c: dict, cfg: dict) -> datetime | None:
 
 def _comfyui(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg: dict, out_dir: Path) -> dict[int, Path]:
     c = cfg["animation"].get("comfyui", {})
-    url = (env("COMFYUI_URL") or c.get("url", "http://127.0.0.1:8188")).rstrip("/")
-    try:
-        requests.get(f"{url}/system_stats", timeout=3).raise_for_status()
-    except Exception:
-        log.info("ComfyUI no está disponible en %s: se usa el siguiente proveedor", url)
+    base = comfy.url(c)
+    if not comfy.is_up(base):
+        log.info("ComfyUI no está disponible en %s: se usa el siguiente proveedor", base)
         return {}
-
-    # Comprobar que están los modelos (mensaje claro si falta alguno)
-    for folder, name in (("diffusion_models", c["unet"]), ("text_encoders", c["text_encoder"]),
-                         ("vae", c["vae"]), ("loras", c.get("lora")), ("vae_approx", c.get("decode_vae"))):
-        if not name:
-            continue
-        have = requests.get(f"{url}/models/{folder}", timeout=10).json()
-        if name not in have:
-            raise RuntimeError(f"falta el modelo {name} en ComfyUI/models/{folder}")
+    comfy.check_models(base, [("diffusion_models", c["unet"]), ("text_encoders", c["text_encoder"]),
+                              ("vae", c["vae"]), ("loras", c.get("lora")), ("vae_approx", c.get("decode_vae"))])
 
     tz = ZoneInfo(cfg.get("timezone", "Europe/Madrid"))
     deadline = _deadline(c, cfg)
     per_clip_timeout = float(c.get("clip_timeout_min", 30)) * 60
-    client_id = uuid.uuid4().hex
     clips: dict[int, Path] = {}
     durations: list[float] = []
 
@@ -177,66 +167,28 @@ def _comfyui(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg: 
                 break
         t0 = time.time()
         try:
-            with open(image_paths[i], "rb") as f:
-                up = requests.post(f"{url}/upload/image", files={"image": (f"shortbot_{uuid.uuid4().hex[:8]}.png", f)},
-                                   data={"overwrite": "true"}, timeout=60)
-            up.raise_for_status()
-            info = up.json()
-            name = f"{info['subfolder']}/{info['name']}" if info.get("subfolder") else info["name"]
+            name = comfy.upload_image(base, image_paths[i])
             wf = comfyui_workflow(c, name, _motion_prompt(scenes[i]), seed=int(c.get("seed", 1234)) + i)
-            r = requests.post(f"{url}/prompt", json={"prompt": wf, "client_id": client_id}, timeout=60)
-            if r.status_code != 200:
-                raise RuntimeError(f"ComfyUI rechazó el workflow: {r.text[:500]}")
-            pid = r.json()["prompt_id"]
-            src = _wait_result(url, pid, per_clip_timeout)
+            data = comfy.run(base, wf, (".webm", ".mp4"), per_clip_timeout)
             path = out_dir / f"clip_{i:02d}.mp4"
-            _download_as_mp4(url, src, path)
+            _save_as_mp4(data, path)
             clips[i] = path
             durations.append(time.time() - t0)
             log.info("Escena %d animada en el PC (%.0f s)", i + 1, durations[-1])
         except TimeoutError as e:
             log.warning("Escena %d: %s; se cancela", i + 1, e)
-            requests.post(f"{url}/interrupt", timeout=10)
             break
         except Exception as e:
             log.warning("No se pudo animar la escena %d en ComfyUI: %s", i + 1, str(e)[:300])
             if isinstance(e, requests.ConnectionError):
                 break
-    try:  # liberar la gráfica (VRAM) en cuanto acaba de animar
-        requests.post(f"{url}/free", json={"unload_models": True, "free_memory": True}, timeout=30)
-    except Exception:
-        pass
+    comfy.free(base)  # liberar la gráfica (VRAM) en cuanto acaba de animar
     return clips
 
 
-def _wait_result(url: str, pid: str, timeout: float) -> dict:
-    t0 = time.time()
-    while time.time() - t0 < timeout:
-        time.sleep(4)
-        h = requests.get(f"{url}/history/{pid}", timeout=30).json().get(pid)
-        if not h:
-            continue
-        st = h.get("status", {})
-        if st.get("status_str") == "error":
-            msgs = [m[1].get("exception_message", "") for m in st.get("messages", []) if m[0] == "execution_error"]
-            raise RuntimeError("error en ComfyUI: " + " | ".join(msgs)[:400])
-        for out in h.get("outputs", {}).values():
-            for items in out.values():
-                if isinstance(items, list):
-                    for it in items:
-                        if isinstance(it, dict) and str(it.get("filename", "")).endswith((".webm", ".mp4")):
-                            return it
-        if st.get("completed"):
-            raise RuntimeError("ComfyUI terminó sin devolver vídeo")
-    raise TimeoutError(f"el clip tardó más de {timeout / 60:.0f} min")
-
-
-def _download_as_mp4(url: str, item: dict, path: Path) -> None:
-    r = requests.get(f"{url}/view", params={"filename": item["filename"], "subfolder": item.get("subfolder", ""),
-                                            "type": item.get("type", "output")}, timeout=120)
-    r.raise_for_status()
-    raw = path.with_suffix(Path(item["filename"]).suffix + ".part")
-    raw.write_bytes(r.content)
+def _save_as_mp4(data: bytes, path: Path) -> None:
+    raw = path.with_suffix(".webm.part")
+    raw.write_bytes(data)
     ffmpeg = shutil.which("ffmpeg") or str(Path(sys.executable).parent / "ffmpeg")
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(raw), "-an", "-c:v", "libx264",
                     "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(path)], check=True)

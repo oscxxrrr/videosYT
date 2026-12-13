@@ -2,7 +2,7 @@
 # Ejecútalo UNA vez: clic derecho → "Ejecutar con PowerShell" (o en PowerShell: .\instalar_tarea.ps1)
 # Para cambiar la hora: edita $Hora y vuelve a ejecutarlo. Para quitarla:
 #   Unregister-ScheduledTask -TaskName "Short diario (PC)" -Confirm:$false
-$Hora   = "15:30"
+$Hora   = "15:00"
 $Distro = "Ubuntu"
 $Script = "/home/oscar/proyectos/videosYT/scripts/run_pc.sh"
 

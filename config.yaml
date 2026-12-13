@@ -57,7 +57,15 @@ visual:
   negative: "text, letters, watermark, logo, signature, blurry, deformed hands, extra limbs, photo, realistic"
   image_width: 768
   image_height: 1344
-  providers: [pollinations]   # huggingface ya no ofrece modelos de imagen gratis (se puede añadir si vuelve)
+  providers: [comfyui, pollinations]   # tu PC primero (gratis, sin límite); Pollinations si ComfyUI no está (Actions)
+  comfyui:                     # Z-Image Turbo en ComfyUI (ver PC_SETUP.md)
+    unet: z-image-turbo-fp8-e4m3fn.safetensors   # fp8: la mitad de memoria que el bf16
+    text_encoder: qwen_3_4b_fp8_mixed.safetensors
+    text_encoder_device: default   # en CPU este modelo cierra ComfyUI; en la gráfica cabe (5,4 GB)
+    vae: ae.safetensors
+    steps: 8
+    shift: 3.0
+    timeout_min: 10
   pollinations_url: "https://gen.pollinations.ai/image/{prompt}"   # la API nueva sí usa tu POLLINATIONS_TOKEN
   pollinations_model: flux
   pollinations_min_interval_s: 3           # con token no hay límite por tiempo

@@ -13,6 +13,10 @@ Ya está descargado en `C:\ComfyUI-Zluda` y los modelos en `C:\ComfyUI-Zluda\mod
 | loras | Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors (0,3 GB) |
 | text_encoders | umt5_xxl_fp8_e4m3fn_scaled.safetensors (6,7 GB) |
 | vae | wan2.2_vae.safetensors (1,4 GB) |
+| vae_approx | lighttaew2_2.safetensors (45 MB, decodificador rápido) |
+| diffusion_models | z-image-turbo-fp8-e4m3fn.safetensors (6,2 GB, imágenes) |
+| text_encoders | qwen_3_4b_fp8_mixed.safetensors (5,6 GB) |
+| vae | ae.safetensors (0,3 GB) |
 
 1. Abre `C:\ComfyUI-Zluda` y haz doble clic en **install-n.bat** (tarda 15-30 min; necesita el
    AMD HIP SDK 6.2, que ya tienes). Al terminar se abre ComfyUI en el navegador: ya funciona.
@@ -31,8 +35,9 @@ Si va muy lento, baja `frames` (p. ej. 49) en `config.yaml → animation.comfyui
 
 ## 3. Automatizar
 En PowerShell (clic derecho en `scripts\windows\instalar_tarea.ps1` → Ejecutar con PowerShell):
-crea la tarea diaria de las 15:30. Genera el vídeo (~1 h 15 min, acaba hacia las 16:45), libera la
-gráfica y **lo sube a las 17:30**. Si a las 15:30 el PC está apagado, se ejecuta en cuanto lo enciendas
+crea la tarea diaria de las 15:00. Genera el vídeo (~1 h 50 min: 12 imágenes con Z-Image ≈ 40 min y
+12 clips con Wan ≈ 58 min; acaba hacia las 16:50), libera la gráfica y **lo sube a las 17:30**.
+Si a las 15:00 el PC está apagado, se ejecuta en cuanto lo enciendas
 (hasta las 17:00; a partir de 17:15 las escenas que falten van sin animar para llegar a las 17:30).
 Si ese día no se enciende, publica GitHub Actions a las 18:00.
 Registro de cada día: `output/pc_logs/AAAA-MM-DD.log`.

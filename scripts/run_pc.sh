@@ -23,7 +23,7 @@ if [ "$(TZ=Europe/Madrid date +%-H)" -ge "$LAST_HOUR" ]; then
   echo "Son más de las ${LAST_HOUR}:00: la publicación de hoy la hará GitHub Actions."; exit 0
 fi
 
-git pull --rebase -q || echo "AVISO: git pull falló"
+git pull --rebase --autostash -q || echo "AVISO: git pull falló"
 if .venv/bin/python - <<'PY'
 import json, sys
 from datetime import datetime
@@ -38,7 +38,7 @@ then echo "La parte de hoy ya está publicada."; exit 0; fi
 
 # --- reserva para GitHub Actions (caduca sola a las 3 h por si el PC se apaga) ---
 marker=data/pc_run.txt
-claim() { echo "$1" > "$marker"; git add "$marker"; git commit -qm "$2" && { git push -q || { git pull --rebase -q && git push -q; }; }; }
+claim() { echo "$1" > "$marker"; git add "$marker"; git commit -qm "$2" && { git push -q || { git pull --rebase --autostash -q && git push -q; }; }; }
 claim "$(TZ=Europe/Madrid date +%F) $(( $(date +%s) + 3*3600 ))" "PC: generando el Short de hoy"
 
 # --- que Windows no se suspenda mientras trabaja (máx. 4 h) ---
@@ -53,7 +53,7 @@ if ! curl -sf -m 3 "$URL/system_stats" >/dev/null; then
   fi
   if [ -f "$COMFY_DIR/comfyui-bot.bat" ]; then
     echo "Arrancando ComfyUI..."
-    (cd /mnt/c && cmd.exe /c start "ComfyUI-bot" /min /d "$COMFY_WIN" comfyui-bot.bat) >/dev/null 2>&1
+    (cd /mnt/c && powershell.exe -NoProfile -Command "Start-Process -FilePath '$COMFY_WIN\\comfyui-bot.bat' -WorkingDirectory '$COMFY_WIN' -WindowStyle Minimized") >/dev/null 2>&1
     started=1
     for _ in $(seq 1 120); do curl -sf -m 3 "$URL/system_stats" >/dev/null && break; sleep 5; done
   fi
@@ -68,8 +68,8 @@ if [ "$started" = 1 ]; then
   powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { \$_.CommandLine -like '*ComfyUI-Zluda*main.py*' } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" >/dev/null 2>&1
 fi
 kill "$AWAKE" 2>/dev/null
-git pull --rebase -q
+git pull --rebase --autostash -q
 git rm -q --cached "$marker" 2>/dev/null; rm -f "$marker"
-git commit -qm "PC: fin de la generación" && { git push -q || { git pull --rebase -q && git push -q; }; }
+git commit -qm "PC: fin de la generación" && { git push -q || { git pull --rebase --autostash -q && git push -q; }; }
 echo "===== $(date '+%F %T') fin (código $rc) ====="
 exit $rc
