@@ -98,6 +98,8 @@ animation:                     # escenas animadas con IA (imagen → vídeo)
     lora_strength: 1.0
     text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
     vae: wan2.2_vae.safetensors
+    decode_vae: lighttaew2_2.safetensors   # en models/vae_approx; vacío = usar el VAE completo (lentísimo en AMD)
+    text_encoder_device: cpu   # el codificador de texto (6,7 GB) no cabe en 8 GB de VRAM: en CPU va mucho más rápido
     width: 480                 # múltiplos de 32; más grande = más calidad pero más lento y más VRAM
     height: 832
     frames: 81                 # 81 fotogramas a 24 fps ≈ 3,4 s (con pingpong cubre toda la escena)
@@ -105,8 +107,9 @@ animation:                     # escenas animadas con IA (imagen → vídeo)
     steps: 4
     cfg: 1.0
     shift: 8.0
+    disable_cudnn: true        # necesario en AMD (ZLUDA); en NVIDIA ponlo en false
     deadline: "20:15"          # hora (España) a partir de la cual deja de animar para publicar a tiempo
-    clip_timeout_min: 30
+    clip_timeout_min: 60
   hf_space:                    # Space gratuito de Hugging Face (necesita HF_TOKEN): ~2 clips/día
     space: zerogpu-aoti/wan2-2-fp8da-aoti-faster
     api_name: /generate_video

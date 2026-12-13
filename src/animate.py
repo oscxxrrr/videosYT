@@ -16,6 +16,7 @@ import json
 import logging
 import shutil
 import subprocess
+import sys
 import time
 import uuid
 from datetime import datetime
@@ -99,7 +100,7 @@ def comfyui_workflow(c: dict, image_name: str, prompt: str, seed: int) -> dict:
     model = ["1", 0]
     wf: dict = {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": c["unet"], "weight_dtype": "default"}},
-        "4": {"class_type": "CLIPLoader", "inputs": {"clip_name": c["text_encoder"], "type": "wan", "device": "default"}},
+        "4": {"class_type": "CLIPLoader", "inputs": {"clip_name": c["text_encoder"], "type": "wan", "device": c.get("text_encoder_device", "cpu")}},
         "5": {"class_type": "VAELoader", "inputs": {"vae_name": c["vae"]}},
         "6": {"class_type": "CLIPTextEncode", "inputs": {"text": prompt, "clip": ["4", 0]}},
         "7": {"class_type": "CLIPTextEncode", "inputs": {"text": c.get("negative", NEGATIVE), "clip": ["4", 0]}},
@@ -107,13 +108,20 @@ def comfyui_workflow(c: dict, image_name: str, prompt: str, seed: int) -> dict:
         "9": {"class_type": "Wan22ImageToVideoLatent", "inputs": {
             "vae": ["5", 0], "width": int(c.get("width", 480)), "height": int(c.get("height", 832)),
             "length": int(c.get("frames", 81)), "batch_size": 1, "start_image": ["8", 0]}},
-        "11": {"class_type": "VAEDecodeTiled", "inputs": {
-            "samples": ["10", 0], "vae": ["5", 0], "tile_size": int(c.get("vae_tile", 512)), "overlap": 64,
-            "temporal_size": 32, "temporal_overlap": 8}},
+        "11": ({"class_type": "VAEDecode", "inputs": {"samples": ["10", 0], "vae": ["14", 0]}} if c.get("decode_vae") else
+               {"class_type": "VAEDecodeTiled", "inputs": {
+                   "samples": ["10", 0], "vae": ["5", 0], "tile_size": int(c.get("vae_tile", 512)), "overlap": 64,
+                   "temporal_size": 32, "temporal_overlap": 8}}),
         "12": {"class_type": "SaveWEBM", "inputs": {
             "images": ["11", 0], "filename_prefix": "shortbot/clip", "codec": "vp9",
             "fps": float(c.get("fps", 24)), "crf": 14.0}},
     }
+    if c.get("decode_vae"):  # VAE ligero (lightx2v) solo para decodificar: muchísimo más rápido
+        wf["14"] = {"class_type": "VAELoader", "inputs": {"vae_name": c["decode_vae"]}}
+    if c.get("disable_cudnn", True):  # AMD/ZLUDA: cuDNN (MIOpen) falla con las conv3d del VAE de Wan
+        wf["13"] = {"class_type": "CUDNNToggleAutoPassthrough", "inputs": {
+            "image": ["8", 0], "enable_cudnn": False, "cudnn_benchmark": False}}
+        wf["9"]["inputs"]["start_image"] = ["13", 4]
     if c.get("lora"):
         wf["2"] = {"class_type": "LoraLoaderModelOnly", "inputs": {
             "model": model, "lora_name": c["lora"], "strength_model": float(c.get("lora_strength", 1.0))}}
@@ -146,7 +154,7 @@ def _comfyui(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg: 
 
     # Comprobar que están los modelos (mensaje claro si falta alguno)
     for folder, name in (("diffusion_models", c["unet"]), ("text_encoders", c["text_encoder"]),
-                         ("vae", c["vae"]), ("loras", c.get("lora"))):
+                         ("vae", c["vae"]), ("loras", c.get("lora")), ("vae_approx", c.get("decode_vae"))):
         if not name:
             continue
         have = requests.get(f"{url}/models/{folder}", timeout=10).json()
@@ -225,7 +233,8 @@ def _download_as_mp4(url: str, item: dict, path: Path) -> None:
     r.raise_for_status()
     raw = path.with_suffix(Path(item["filename"]).suffix + ".part")
     raw.write_bytes(r.content)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-an", "-c:v", "libx264",
+    ffmpeg = shutil.which("ffmpeg") or str(Path(sys.executable).parent / "ffmpeg")
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(raw), "-an", "-c:v", "libx264",
                     "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(path)], check=True)
     raw.unlink(missing_ok=True)
 
@@ -266,7 +275,6 @@ def _hf_space(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg:
 
 
 if __name__ == "__main__":  # prueba rápida: python -m src.animate imagen.png "prompt"
-    import sys
     from .config import load_config, setup_logging
     setup_logging()
     cfg = load_config()
