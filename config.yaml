@@ -86,15 +86,33 @@ effects:                       # movimiento extra gratis (CPU): se eligen solos 
   breathing: true              # los personajes "respiran" (necesita el mapa de profundidad)
   breathing_amount: 0.012
 
-animation:                     # escenas animadas con IA (imagen → vídeo) en un Space gratuito de Hugging Face
-  enabled: true                # necesita el secreto HF_TOKEN
-  space: zerogpu-aoti/wan2-2-fp8da-aoti-faster
-  api_name: /generate_video
-  scenes: [first, last]        # qué escenas animar: first, last, un número (0 = primera) o all
-  max_clips: 2                 # cuenta gratis ≈ 2 clips/día. Con Hugging Face PRO: pon scenes: [all] y max_clips: 12
-  clip_seconds: 3.5
+animation:                     # escenas animadas con IA (imagen → vídeo)
+  enabled: true
+  providers: [comfyui, hf_space]   # en este orden: tu PC primero; si no responde, Hugging Face
+  scenes: [all]                # qué escenas animar: first, last, un número (0 = primera) o all
   clip_loop: pingpong          # pingpong: el clip va y vuelve toda la escena | hold: una vez y luego zoom
-  steps: 6
+  comfyui:                     # ComfyUI-Zluda en tu PC (gratis). Ver PC_SETUP.md
+    url: http://127.0.0.1:8188
+    unet: Wan2_2-TI2V-5B_fp8_e4m3fn_scaled_KJ.safetensors
+    lora: Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors   # Turbo: 4 pasos en vez de 30
+    lora_strength: 1.0
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan2.2_vae.safetensors
+    width: 480                 # múltiplos de 32; más grande = más calidad pero más lento y más VRAM
+    height: 832
+    frames: 81                 # 81 fotogramas a 24 fps ≈ 3,4 s (con pingpong cubre toda la escena)
+    fps: 24
+    steps: 4
+    cfg: 1.0
+    shift: 8.0
+    deadline: "20:15"          # hora (España) a partir de la cual deja de animar para publicar a tiempo
+    clip_timeout_min: 30
+  hf_space:                    # Space gratuito de Hugging Face (necesita HF_TOKEN): ~2 clips/día
+    space: zerogpu-aoti/wan2-2-fp8da-aoti-faster
+    api_name: /generate_video
+    max_clips: 2
+    clip_seconds: 3.5
+    steps: 6
 
 subtitles:
   font_file: assets/fonts/LuckiestGuy-Regular.ttf

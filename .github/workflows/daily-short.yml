@@ -1,10 +1,12 @@
 name: Short diario
 
 on:
-  # Publicación diaria automática. Para pausarla, pon "#" delante de las 3 líneas siguientes.
+  # Respaldo diario: normalmente publica tu PC por la tarde (scripts/run_pc.sh, vídeo 100 % animado).
+  # Si a esta hora no lo ha hecho (PC apagado), lo publica Actions con imágenes + efectos.
+  # Para pausarlo, pon "#" delante de las 3 líneas siguientes.
   schedule:
-    - cron: "30 16 * * *"   # 16:30 UTC = 17:30 España (invierno) / 18:30 (verano)
-    - cron: "30 19 * * *"   # reintento automático si la anterior falló
+    - cron: "0 20 * * *"    # 20:00 UTC = 21:00 España (invierno) / 22:00 (verano)
+    - cron: "30 21 * * *"   # reintento automático si la anterior falló
   workflow_dispatch:
     inputs:
       mode:
@@ -28,13 +30,20 @@ jobs:
     outputs:
       run: ${{ steps.d.outputs.run }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: data
       - id: d
         env:
           SKIP_DATES: "2026-12-11"
         run: |
           today=$(TZ=Europe/Madrid date +%F)
+          read -r pc_day pc_until < data/pc_run.txt 2>/dev/null || true
           if [ "${{ github.event_name }}" = "schedule" ] && [[ " $SKIP_DATES " == *" $today "* ]]; then
             echo "Hoy ($today) está en SKIP_DATES: no se publica."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "${pc_day:-}" = "$today" ] && [ "$(date +%s)" -lt "${pc_until:-0}" ]; then
+            echo "Tu PC está generando el Short de hoy: Actions no hace nada."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
