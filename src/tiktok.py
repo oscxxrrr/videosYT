@@ -157,11 +157,8 @@ def upload(video: Path, meta: dict, cfg: dict) -> dict:
     size = video.stat().st_size
     source, chunk = _source_info(size)
 
-    if mode == "inbox":
-        d = _check(requests.post(f"{API}/post/publish/inbox/video/init/", headers=_headers(token),
-                                 json={"source_info": source}, timeout=60))
-        privacy = "borrador"
-    else:
+    d = None
+    if mode != "inbox":
         info = _check(requests.post(f"{API}/post/publish/creator_info/query/", headers=_headers(token),
                                     json={}, timeout=30))
         options = info.get("privacy_level_options") or ["SELF_ONLY"]
@@ -185,8 +182,20 @@ def upload(video: Path, meta: dict, cfg: dict) -> dict:
             },
             "source_info": source,
         }
-        d = _check(requests.post(f"{API}/post/publish/video/init/", headers=_headers(token),
-                                 json=body, timeout=60))
+        try:
+            d = _check(requests.post(f"{API}/post/publish/video/init/", headers=_headers(token),
+                                     json=body, timeout=60))
+        except TikTokError as e:
+            # App sin auditar: solo deja publicar en privado. Mejor como borrador (lo publicas tú en público).
+            if "unaudited" not in str(e) or privacy == "SELF_ONLY":
+                raise
+            log.warning("TikTok aún no ha auditado la app (%s): se envía como borrador", e)
+            mode = "inbox"
+
+    if d is None:
+        d = _check(requests.post(f"{API}/post/publish/inbox/video/init/", headers=_headers(token),
+                                 json={"source_info": source}, timeout=60))
+        privacy = "borrador"
 
     publish_id, upload_url = d["publish_id"], d["upload_url"]
     _put_file(upload_url, video, size, chunk, source["total_chunk_count"])
