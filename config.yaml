@@ -100,8 +100,8 @@ animation:                     # escenas animadas con IA (imagen → vídeo)
     vae: wan2.2_vae.safetensors
     decode_vae: lighttaew2_2.safetensors   # en models/vae_approx; vacío = usar el VAE completo (lentísimo en AMD)
     text_encoder_device: cpu   # el codificador de texto (6,7 GB) no cabe en 8 GB de VRAM: en CPU va mucho más rápido
-    width: 480                 # múltiplos de 32; más grande = más calidad pero más lento y más VRAM
-    height: 832
+    width: 704                 # múltiplos de 32; 704x1280 = resolución nativa de Wan 2.2 5B (mejor calidad)
+    height: 1280
     frames: 81                 # 81 fotogramas a 24 fps ≈ 3,4 s (con pingpong cubre toda la escena)
     fps: 24
     steps: 4
