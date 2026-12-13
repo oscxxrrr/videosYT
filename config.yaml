@@ -108,7 +108,7 @@ animation:                     # escenas animadas con IA (imagen → vídeo)
     cfg: 1.0
     shift: 8.0
     disable_cudnn: true        # necesario en AMD (ZLUDA); en NVIDIA ponlo en false
-    deadline: "20:15"          # hora (España) a partir de la cual deja de animar para publicar a tiempo
+    deadline: "17:15"          # hora (España) a partir de la cual deja de animar para publicar a tiempo (17:30)
     clip_timeout_min: 60
   hf_space:                    # Space gratuito de Hugging Face (necesita HF_TOKEN): ~2 clips/día
     space: zerogpu-aoti/wan2-2-fp8da-aoti-faster

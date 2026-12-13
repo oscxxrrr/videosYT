@@ -15,7 +15,8 @@ echo "===== $(date '+%F %T') inicio ====="
 COMFY_DIR="${COMFY_DIR:-/mnt/c/ComfyUI-Zluda}"
 COMFY_WIN="${COMFY_WIN:-C:\\ComfyUI-Zluda}"
 URL="${COMFYUI_URL:-http://127.0.0.1:8188}"
-LAST_HOUR=20          # a partir de las 20:00 ya no publica el PC: lo hace GitHub Actions (21:00)
+LAST_HOUR=17          # si el PC se enciende después de las 17:00, ese día publica GitHub Actions (18:00)
+UPLOAD_AT="${UPLOAD_AT:-17:30}"   # hora de publicación (España)
 export PATH="$ROOT/.venv/bin:$PATH"
 
 if [ "$(TZ=Europe/Madrid date +%-H)" -ge "$LAST_HOUR" ]; then
@@ -59,7 +60,7 @@ if ! curl -sf -m 3 "$URL/system_stats" >/dev/null; then
 fi
 curl -sf -m 3 "$URL/system_stats" >/dev/null && echo "ComfyUI listo" || echo "AVISO: ComfyUI no responde; se animará solo con Hugging Face"
 
-STATE_GIT_PUSH=1 .venv/bin/python -m src.main run
+STATE_GIT_PUSH=1 .venv/bin/python -m src.main run --upload-at "$UPLOAD_AT"
 rc=$?
 
 if [ "$started" = 1 ]; then

@@ -1,7 +1,7 @@
 # Vídeos 100 % animados con tu PC (gratis)
 
 Tu PC (RX 6600 XT) genera cada escena como un clip de vídeo con **Wan 2.2 TI2V 5B + LoRA Turbo**
-en ComfyUI-Zluda. GitHub Actions queda de respaldo: si a las 21:00 tu PC no ha publicado, publica
+en ComfyUI-Zluda. GitHub Actions queda de respaldo: si a las 18:00 tu PC no ha publicado, publica
 Actions con imágenes + efectos (y los 2 clips gratis de Hugging Face).
 
 ## 1. Instalar ComfyUI-Zluda (una vez)
@@ -31,6 +31,8 @@ Si va muy lento, baja `frames` (p. ej. 49) en `config.yaml → animation.comfyui
 
 ## 3. Automatizar
 En PowerShell (clic derecho en `scripts\windows\instalar_tarea.ps1` → Ejecutar con PowerShell):
-crea la tarea diaria de las 14:00. Si a esa hora el PC está apagado, se ejecuta en cuanto lo
-enciendas (hasta las 20:00). La tarea arranca ComfyUI sola, genera, sube y lo cierra.
+crea la tarea diaria de las 15:30. Genera el vídeo (~1 h 15 min, acaba hacia las 16:45), libera la
+gráfica y **lo sube a las 17:30**. Si a las 15:30 el PC está apagado, se ejecuta en cuanto lo enciendas
+(hasta las 17:00; a partir de 17:15 las escenas que falten van sin animar para llegar a las 17:30).
+Si ese día no se enciende, publica GitHub Actions a las 18:00.
 Registro de cada día: `output/pc_logs/AAAA-MM-DD.log`.

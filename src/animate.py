@@ -202,6 +202,10 @@ def _comfyui(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg: 
             log.warning("No se pudo animar la escena %d en ComfyUI: %s", i + 1, str(e)[:300])
             if isinstance(e, requests.ConnectionError):
                 break
+    try:  # liberar la gráfica (VRAM) en cuanto acaba de animar
+        requests.post(f"{url}/free", json={"unload_models": True, "free_memory": True}, timeout=30)
+    except Exception:
+        pass
     return clips
 
 

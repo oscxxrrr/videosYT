@@ -61,7 +61,21 @@ def ensure_text(state: State, llm: LLM, cfg: dict, story: dict, part: int, today
     return ch
 
 
-def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> str | None:
+def wait_until(hhmm: str | None, cfg: dict) -> None:
+    """Espera hasta la hora indicada (España) antes de subir. Si ya ha pasado, sigue sin esperar."""
+    if not hhmm:
+        return
+    import time
+    tz = ZoneInfo(cfg["timezone"])
+    h, m = (int(x) for x in hhmm.split(":"))
+    target = datetime.now(tz).replace(hour=h, minute=m, second=0, microsecond=0)
+    secs = (target - datetime.now(tz)).total_seconds()
+    if secs > 0:
+        log.info("Vídeo listo: se subirá a las %s (faltan %d min)", hhmm, secs // 60)
+        time.sleep(secs)
+
+
+def produce(state: State, cfg: dict, story: dict, part: int, upload: bool, upload_at: str | None = None) -> str | None:
     # Imports pesados aquí para que `status` sea rápido
     from .depth import depth_maps
     from .images import ImageGenerator
@@ -98,6 +112,7 @@ def produce(state: State, cfg: dict, story: dict, part: int, upload: bool) -> st
         log.info("Modo prueba: vídeo NO subido → %s", video)
         return None
 
+    wait_until(upload_at, cfg)
     from . import youtube
     prev = story["chapters"].get(str(part - 1), {}).get("video_id")
     prev_url = f"https://youtube.com/shorts/{prev}" if prev else None
@@ -167,7 +182,7 @@ def cmd_run(args, cfg) -> None:
         log.info("La parte de hoy ya está publicada. Nada que hacer.")
         return
     for p in to_do:
-        produce(state, cfg, story, p, upload=not args.no_upload)
+        produce(state, cfg, story, p, upload=not args.no_upload, upload_at=args.upload_at)
     cleanup_outputs()
 
 
@@ -195,6 +210,7 @@ def main() -> None:
     r.add_argument("--date", help="simular fecha AAAA-MM-DD")
     r.add_argument("--no-upload", action="store_true", help="generar sin subir a YouTube")
     r.add_argument("--new-story", action="store_true", help="forzar historia nueva hoy")
+    r.add_argument("--upload-at", help="HH:MM (España): generar ya pero no subir hasta esa hora")
     st = sub.add_parser("status")
     st.add_argument("--test", action="store_true", help="ver el estado de las pruebas")
     args = parser.parse_args()
