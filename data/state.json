@@ -376,7 +376,167 @@
           "text": "Kael: ¡No os dejaré caer al abismo! ¡Lanzo mis hilos de luz para engancharos a las rocas!\nCapitana Valeria: ¡Atrapados a tiempo, Kael! ¡Mira hacia arriba, Malakor escala con el Núcleo!\nSabio Orion: ¡Salto tras salto, joven tejedor! ¡Usa los escombros flotantes como puente!\nKael: ¡Avanzo sobre las piedras en suspensión! ¡Malakor, devuelve la chispa celestial!\nMalakor: ¡Iluso! ¡Las sombras eternas engullirán tus esfuerzos y este reino!\nCapitana Valeria: ¡No mientras yo sostenga mi lanza! ¡Te abro paso disparando a sus sombras!\nSabio Orion: ¡Espíritus celestiales, escuchad mi canto sagrado! ¡Que la armonía debilite al tirano!\nMalakor: ¡Argh, ese maldito cántico me ciega y quema mis fuerzas!\nKael: ¡Es el momento! ¡Pego un gran salto y le arrebato el Núcleo de las manos!\nMalakor: ¡Maldito seas! ¡Suelta el Núcleo o la energía pura te destruirá!\nKael: ¡No me destruirá, nos salvará! ¡Fusiono mi alma y mi magia luminosa con el cristal!\nCapitana Valeria: ¡Increíble! ¡Un estallido de luz solar brota del centro y rodea a Malakor!\nMalakor: ¡Nooo! ¡El brillo divino me desintegra por completo!\nSabio Orion: ¡El tirano de las sombras se ha esfumado para siempre!\nCapitana Valeria: ¡Mirad el cielo! ¡Una aurora majestuosa se extiende y estabiliza todas las islas flotantes!\nSabio Orion: ¡Los puentes estelares han renacido! Te nombro oficialmente Gran Tejedor del Reino.\nCapitana Valeria: La tiranía ha acabado. Guardaremos este nuevo mundo a tu lado, Tejedor Kael.\nKael: El Núcleo brilla con fuerza eterna. Prometo proteger nuestros cielos por siempre jamás.",
           "summary": "Kael salva a sus aliados con sus hilos de luz y persigue a Malakor a través de los escombros flotantes. Con la cobertura táctica de Valeria y el canto sagrado de Orion, Kael recupera el Núcleo Celestial y fusiona su propia magia luminosa para restaurarlo. La luz resultante desintegra a Malakor y crea una aurora perpetua que fija las islas y los puentes estelares, coronando a Kael como el Gran Tejedor del reino.",
           "words": 219,
-          "written_on": "2026-12-13"
+          "written_on": "2026-12-13",
+          "plan": {
+            "scenes": [
+              {
+                "line": 0,
+                "prompt": "Low angle action shot of Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) casting glowing golden threads of light from his palms to catch falling allies among floating islands and dramatic sunset clouds, ethereal aurora borealis in the background, 3D high-fantasy animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡No os dejaré caer al abismo! ¡Lanzo mis hilos de luz para engancharos a las rocas!",
+                "words": 16
+              },
+              {
+                "line": 1,
+                "prompt": "Over-the-shoulder shot of Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) looking up with sharp determination, pointing toward soaring crystalline towers where a distant dark figure scales the heights.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": false,
+                  "light": false
+                },
+                "narration": "¡Atrapados a tiempo, Kael! ¡Mira hacia arriba, Malakor escala con el Núcleo!",
+                "words": 12
+              },
+              {
+                "line": 2,
+                "prompt": "Medium shot of Sabio Orion (Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts) extending a wise hand, urgently pointing Kael toward suspended floating rock debris acting as steps in the sky.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Salto tras salto, joven tejedor! ¡Usa los escombros flotantes como puente!",
+                "words": 11
+              },
+              {
+                "line": 3,
+                "prompt": "Dynamic wide shot of Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) nimbly leaping across crumbling floating islands high in the sky, shouting with fierce focus.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Avanzo sobre las piedras en suspensión! ¡Malakor, devuelve la chispa celestial!",
+                "words": 11
+              },
+              {
+                "line": 4,
+                "prompt": "Low angle close-up shot of Malakor (Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons) mocking arrogantly while holding a pulsating glowing crystal Core against dramatic fiery sunset clouds.",
+                "fx": {
+                  "particles": "embers",
+                  "fog": true,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Iluso! ¡Las sombras eternas engullirán tus esfuerzos y este reino!",
+                "words": 10
+              },
+              {
+                "line": 5,
+                "prompt": "Dynamic medium action shot of Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) thrusting a brass spear, blasting radiant light bolts into dark shadowy tendrils to pave a clear pathway.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡No mientras yo sostenga mi lanza! ¡Te abro paso disparando a sus sombras!",
+                "words": 13
+              },
+              {
+                "line": 6,
+                "prompt": "Close-up shot of Sabio Orion (Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts) chanting with eyes shining blue, surrounded by swirling luminous constellation runes weakening the shadowy tyrant.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Espíritus celestiales, escuchad mi canto sagrado! ¡Que la armonía debilite al tirano!",
+                "words": 12
+              },
+              {
+                "line": 7,
+                "prompt": "Epic low angle action shot of Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) leaping high through mid-air to snatch the glowing crystal Core straight out of the hands of Malakor (Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons).",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Argh, ese maldito cántico me ciega y quema mis fuerzas!",
+                "words": 10
+              },
+              {
+                "line": 8,
+                "prompt": "Dramatic close-up shot of Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) clasping the blazing celestial crystal Core, intense golden and blue light pulsing brightly as he merges his magical energy with it.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Es el momento! ¡Pego un gran salto y le arrebato el Núcleo de las manos!",
+                "words": 15
+              },
+              {
+                "line": 9,
+                "prompt": "Spectacular wide shot showing a massive blinding burst of golden solar light erupting from the Core, completely engulfing and disintegrating Malakor (Tall imposing shadowy figure, obsidian plate armor, glowing crimson eyes beneath a horned dark helmet, black smoke emanating from his pauldrons) in front of soaring crystalline towers.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Maldito seas! ¡Suelta el Núcleo o la energía pura te destruirá!",
+                "words": 11
+              },
+              {
+                "line": 10,
+                "prompt": "Panoramic wide shot of Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) looking at the sky in awe as a majestic ethereal aurora borealis spreads, weaving glowing golden light bridges that stabilize all floating islands.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡No me destruirá, nos salvará! ¡Fusiono mi alma y mi magia luminosa con el cristal!",
+                "words": 15
+              },
+              {
+                "line": 11,
+                "prompt": "Heroic medium group shot of Kael (Human male, 19 years old, slender athletic build, short messy silver hair, glowing amber eyes, wearing a dark navy cloth tunic with glowing blue embroidered runes and leather boots) holding the shining crystal Core, standing side-by-side with Capitana Valeria (Human female, 35 years old, athletic build, long dark braid, sharp gray eyes, clad in polished brass sky-guard armor with a burgundy velvet cape) and Sabio Orion (Human male, 78 years old, long white beard, kind blue eyes beneath thick brows, wearing ornate starlight-blue robes decorated with constellation charts) overlooking a beautiful reborn floating realm.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Increíble! ¡Un estallido de luz solar brota del centro y rodea a Malakor! ¡Nooo! ¡El brillo divino me desintegra por completo! ¡El tirano de las sombras se ha esfumado para siempre! ¡Mirad el cielo! ¡Una aurora majestuosa se extiende y estabiliza todas las islas flotantes! ¡Los puentes estelares han renacido! Te nombro oficialmente Gran Tejedor del Reino. La tiranía ha acabado. Guardaremos este nuevo mundo a tu lado, Tejedor Kael. El Núcleo brilla con fuerza eterna. Prometo proteger nuestros cielos por siempre jamás.",
+                "words": 83
+              }
+            ],
+            "hook": "¡El choque final por las auroras del reino!",
+            "description": "Kael y sus aliados se enfrentan al temible Malakor en una batalla decisiva sobre las islas flotantes. ¿Podrán recuperar el Núcleo Celestial antes de que las sombras eternas engullan todo su mundo? Descubre la emocionante conclusión de esta epopeya de fantasía.",
+            "tags": [
+              "fantasia 3d",
+              "animacion 3d",
+              "islas flotantes",
+              "batalla epica",
+              "aurora boreal",
+              "magia de luz",
+              "historia fantastica",
+              "shorts de accion"
+            ]
+          }
         }
       },
       "playlist_id": "PLRQFh1si9how"
