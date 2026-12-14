@@ -1,4 +1,5 @@
-"""Generación de imágenes con IA (gratis): ComfyUI en tu PC (Z-Image Turbo) -> Pollinations -> Hugging Face.
+"""Generación de imágenes con IA (gratis): ComfyUI en tu PC (Z-Image Turbo) -> Space gratuito de Hugging Face
+(el mismo Z-Image Turbo, por si el PC está apagado y genera GitHub Actions).
 
 Si un proveedor falla para una escena, se reintenta; si todo falla, se reutiliza
 la imagen anterior (el vídeo sigue saliendo, con otro movimiento de cámara).
@@ -8,7 +9,6 @@ from __future__ import annotations
 import logging
 import time
 from pathlib import Path
-from urllib.parse import quote
 
 import cv2
 import numpy as np
@@ -52,7 +52,7 @@ def zimage_workflow(c: dict, prompt: str, negative: str, width: int, height: int
 class ImageGenerator:
     def __init__(self, cfg: dict):
         self.v = cfg["visual"]
-        self._last_call = 0.0
+        self._space = None
         self._comfy_ok: bool | None = None  # se comprueba una vez por ejecución
         self._comfy_count = 0  # imágenes hechas desde el último reinicio de ComfyUI
 
@@ -97,42 +97,22 @@ class ImageGenerator:
         return prompt[:1400]
 
     # ---------------------------------------------------------------
-    def _pollinations(self, prompt: str, seed: int) -> np.ndarray:
-        wait = self.v.get("pollinations_min_interval_s", 16) - (time.time() - self._last_call)
-        if wait > 0:
-            time.sleep(wait)
-        url = self.v["pollinations_url"].format(prompt=quote(prompt, safe=""))
-        params = {
-            "width": self.v["image_width"], "height": self.v["image_height"], "seed": seed,
-            "model": self.v.get("pollinations_model", "flux"), "nologo": "true", "private": "true",
-            "enhance": "false", "negative_prompt": self.v.get("negative", ""),
-        }
-        headers = {}
-        token = env("POLLINATIONS_TOKEN")
-        if token:
-            headers["Authorization"] = f"Bearer {token}"
-        try:
-            r = requests.get(url, params=params, headers=headers, timeout=240)
-        finally:
-            self._last_call = time.time()
-        if not r.ok:
-            raise RuntimeError(f"Pollinations HTTP {r.status_code}: {r.text[:200]}")
-        return _decode(r.content)
-
-    def _huggingface(self, prompt: str, seed: int) -> np.ndarray:
+    def _hf_space(self, prompt: str, seed: int) -> np.ndarray:
+        """Z-Image Turbo en un Space gratuito de Hugging Face (ZeroGPU, necesita HF_TOKEN)."""
         token = env("HF_TOKEN")
         if not token:
             raise RuntimeError("sin HF_TOKEN")
-        r = requests.post(
-            self.v["huggingface_url"],
-            headers={"Authorization": f"Bearer {token}", "Accept": "image/png"},
-            json={"inputs": prompt, "parameters": {
-                "width": self.v["image_width"], "height": self.v["image_height"], "seed": seed}},
-            timeout=240,
-        )
-        if not r.ok:
-            raise RuntimeError(f"HuggingFace HTTP {r.status_code}: {r.text[:200]}")
-        return _decode(r.content)
+        h = self.v.get("hf_space", {})
+        if getattr(self, "_space", None) is None:
+            from gradio_client import Client
+            self._space = Client(h.get("space", "Tongyi-MAI/Z-Image-Turbo"), token=token, verbose=False)
+        res = self._space.predict(prompt, h.get("resolution", "720x1280 ( 9:16 )"), int(seed),
+                                  int(h.get("steps", 8)), float(h.get("shift", 3.0)), False, [],
+                                  api_name=h.get("api_name", "/generate"))
+        img = cv2.imread(str(res[0][0]["image"]))
+        if img is None:
+            raise RuntimeError("el Space no devolvió una imagen válida")
+        return cv2.resize(img, (self.v["image_width"], self.v["image_height"]), interpolation=cv2.INTER_LANCZOS4)
 
     # ---------------------------------------------------------------
     def generate(self, story: dict, scenes: list[dict], out_dir: Path) -> list[Path]:

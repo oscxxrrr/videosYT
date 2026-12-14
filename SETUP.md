@@ -3,7 +3,7 @@
 ## Qué hace cada día (GitHub Actions, sin tu PC)
 1. Lunes: inventa una historia nueva de fantasía (7 partes). Martes-domingo: escribe la parte del día leyendo todo lo anterior.
 2. Voz en off gratis (edge-tts) ajustada a 1:45-2:00.
-3. 12 imágenes estilo película 3D (Pollinations, gratis) + profundidad (Depth Anything) → movimiento de cámara con efecto 3D.
+3. 12 imágenes estilo película 3D (Z-Image Turbo: tu PC o un Space gratuito de Hugging Face) + profundidad (Depth Anything) → movimiento de cámara con efecto 3D.
 4. Subtítulos dinámicos, título "Parte X/7", render 1080x1920.
 5. Sube a YouTube con título, descripción, hashtags y lista de reproducción de la historia.
 6. Guarda la memoria en `data/state.json` (commit automático en el repo).
@@ -27,7 +27,6 @@ Música de fondo opcional: deja mp3 libres de derechos en `assets/music/` (p. ej
 |---|---|---|
 | GEMINI_API_KEY | sí | aistudio.google.com |
 | GROQ_API_KEY | recomendado | console.groq.com (respaldo) |
-| POLLINATIONS_TOKEN | recomendado | auth.pollinations.ai |
 | YT_TOKEN_JSON | sí | contenido de `secrets/token.json` |
 | HF_TOKEN | opcional | huggingface.co (respaldo de imágenes) |
 | TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID | opcional | avisos de éxito/error |
@@ -47,7 +46,6 @@ Música de fondo opcional: deja mp3 libres de derechos en `assets/music/` (p. ej
 
 ## Límites gratuitos a vigilar
 - Gemini/Groq: límites diarios por modelo (el bot hace ~3-6 llamadas/día: sobra).
-- Pollinations: sin token ~1 imagen cada 15 s (12 imágenes ≈ 3-4 min).
 - YouTube API: 10.000 unidades/día; una subida ≈ 1.600.
 - GitHub Actions (repo privado): 2.000 min/mes; el bot usa ~20-25 min/día ≈ 700 min/mes.
 - Proyectos de Google Cloud sin auditoría: los vídeos se suben en PRIVADO hasta que YouTube apruebe la auditoría.

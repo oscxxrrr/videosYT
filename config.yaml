@@ -57,7 +57,7 @@ visual:
   negative: "text, letters, watermark, logo, signature, blurry, deformed hands, extra limbs, photo, realistic"
   image_width: 768
   image_height: 1344
-  providers: [comfyui, pollinations]   # tu PC primero (gratis, sin límite); Pollinations si ComfyUI no está (Actions)
+  providers: [comfyui, hf_space]   # tu PC primero; si no está (Actions), el mismo Z-Image Turbo en Hugging Face (gratis)
   comfyui:                     # Z-Image Turbo en ComfyUI (ver PC_SETUP.md)
     unet: z-image-turbo-fp8-e4m3fn.safetensors   # fp8: la mitad de memoria que el bf16
     text_encoder: qwen_3_4b_fp8_mixed.safetensors
@@ -67,10 +67,12 @@ visual:
     shift: 3.0
     timeout_min: 6              # una imagen tarda ~3 min; si pasa de 6 está colgado → se reinicia ComfyUI
     restart_every: 4            # reinicio preventivo de ComfyUI cada 4 imágenes (evita que se cuelgue por VRAM)
-  pollinations_url: "https://gen.pollinations.ai/image/{prompt}"   # la API nueva sí usa tu POLLINATIONS_TOKEN
-  pollinations_model: flux
-  pollinations_min_interval_s: 3           # con token no hay límite por tiempo
-  huggingface_url: "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+  hf_space:                    # respaldo gratuito (necesita HF_TOKEN): ~7 s por imagen
+    space: Tongyi-MAI/Z-Image-Turbo
+    api_name: /generate
+    resolution: "720x1280 ( 9:16 )"
+    steps: 8
+    shift: 3.0
   parallax: true                            # efecto 3D de profundidad (necesita torch + transformers)
   depth_model: depth-anything/Depth-Anything-V2-Small-hf
 
