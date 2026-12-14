@@ -76,6 +76,38 @@ def _wait(base: str, pid: str, exts: tuple[str, ...], timeout: float) -> dict:
     raise TimeoutError(f"ComfyUI tardó más de {timeout / 60:.0f} min")
 
 
+def restart(base: str, wait_s: float = 600) -> bool:
+    """Reinicia ComfyUI en Windows (desde WSL) para limpiar la VRAM cuando se queda colgado.
+    Devuelve True si vuelve a responder. Sin powershell.exe (p. ej. en Actions) no hace nada."""
+    import logging
+    import os
+    import shutil
+    import subprocess
+
+    log = logging.getLogger("comfy")
+    ps = shutil.which("powershell.exe")
+    win_dir = os.environ.get("COMFY_WIN", r"C:\ComfyUI-Zluda")
+    if not ps:
+        return False
+    log.info("Reiniciando ComfyUI para liberar la gráfica...")
+    kill = ("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*ComfyUI-Zluda*main.py*' -or "
+            "$_.CommandLine -like '*main.py --use-quad-cross-attention*' } | "
+            "ForEach-Object { Stop-Process -Id $_.ProcessId -Force }")
+    subprocess.run([ps, "-NoProfile", "-Command", kill], cwd="/mnt/c", capture_output=True, timeout=120)
+    time.sleep(5)
+    start = (f"Start-Process -FilePath '{win_dir}\\comfyui-bot.bat' -WorkingDirectory '{win_dir}' "
+             "-WindowStyle Minimized")
+    subprocess.run([ps, "-NoProfile", "-Command", start], cwd="/mnt/c", capture_output=True, timeout=120)
+    t0 = time.time()
+    while time.time() - t0 < wait_s:
+        if is_up(base):
+            log.info("ComfyUI listo de nuevo (%.0f s)", time.time() - t0)
+            return True
+        time.sleep(5)
+    log.warning("ComfyUI no volvió a arrancar")
+    return False
+
+
 def free(base: str) -> None:
     """Descarga los modelos de la gráfica (VRAM)."""
     try:

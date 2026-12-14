@@ -65,7 +65,8 @@ visual:
     vae: ae.safetensors
     steps: 8
     shift: 3.0
-    timeout_min: 10
+    timeout_min: 6              # una imagen tarda ~3 min; si pasa de 6 está colgado → se reinicia ComfyUI
+    restart_every: 4            # reinicio preventivo de ComfyUI cada 4 imágenes (evita que se cuelgue por VRAM)
   pollinations_url: "https://gen.pollinations.ai/image/{prompt}"   # la API nueva sí usa tu POLLINATIONS_TOKEN
   pollinations_model: flux
   pollinations_min_interval_s: 3           # con token no hay límite por tiempo
@@ -117,7 +118,7 @@ animation:                     # escenas animadas con IA (imagen → vídeo)
     shift: 8.0
     disable_cudnn: true        # necesario en AMD (ZLUDA); en NVIDIA ponlo en false
     deadline: "17:15"          # hora (España) a partir de la cual deja de animar para publicar a tiempo (17:30)
-    clip_timeout_min: 60
+    clip_timeout_min: 12         # un clip tarda ~5 min; si pasa de 12 está colgado → se reinicia ComfyUI y se reintenta
   hf_space:                    # Space gratuito de Hugging Face (necesita HF_TOKEN): ~2 clips/día
     space: zerogpu-aoti/wan2-2-fp8da-aoti-faster
     api_name: /generate_video

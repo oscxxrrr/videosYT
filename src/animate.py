@@ -158,12 +158,15 @@ def _comfyui(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg: 
     clips: dict[int, Path] = {}
     durations: list[float] = []
 
-    for i in todo:
+    restarts = 0
+    queue = list(todo)
+    while queue:
+        i = queue[0]
         if deadline is not None:
             eta = (sum(durations) / len(durations)) if durations else 0
             if datetime.now(tz).timestamp() + eta > deadline.timestamp():
                 log.warning("Hora límite %s: quedan %d escenas sin animar (irán con efectos o HF)",
-                            c.get("deadline"), len([k for k in todo if k not in clips]))
+                            c.get("deadline"), len(queue))
                 break
         t0 = time.time()
         try:
@@ -175,13 +178,17 @@ def _comfyui(todo: list[int], image_paths: list[Path], scenes: list[dict], cfg: 
             clips[i] = path
             durations.append(time.time() - t0)
             log.info("Escena %d animada en el PC (%.0f s)", i + 1, durations[-1])
-        except TimeoutError as e:
-            log.warning("Escena %d: %s; se cancela", i + 1, e)
-            break
+            queue.pop(0)
+        except (TimeoutError, requests.RequestException) as e:
+            # ComfyUI colgado o caído: se reinicia (limpia la VRAM) y se reintenta la misma escena
+            log.warning("Escena %d: %s", i + 1, str(e)[:300])
+            restarts += 1
+            if restarts > int(c.get("max_restarts", 3)) or not comfy.restart(base):
+                log.warning("ComfyUI no se recupera: las escenas que faltan irán con HF o efectos")
+                break
         except Exception as e:
             log.warning("No se pudo animar la escena %d en ComfyUI: %s", i + 1, str(e)[:300])
-            if isinstance(e, requests.ConnectionError):
-                break
+            queue.pop(0)
     comfy.free(base)  # liberar la gráfica (VRAM) en cuanto acaba de animar
     return clips
 

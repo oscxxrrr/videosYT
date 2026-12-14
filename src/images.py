@@ -54,6 +54,7 @@ class ImageGenerator:
         self.v = cfg["visual"]
         self._last_call = 0.0
         self._comfy_ok: bool | None = None  # se comprueba una vez por ejecución
+        self._comfy_count = 0  # imágenes hechas desde el último reinicio de ComfyUI
 
     # ---------------------------------------------------------------
     def _comfyui(self, prompt: str, seed: int) -> np.ndarray:
@@ -74,7 +75,21 @@ class ImageGenerator:
             raise RuntimeError("sin ComfyUI")
         w, h = int(c.get("width", self.v["image_width"])), int(c.get("height", self.v["image_height"]))
         wf = zimage_workflow(c, prompt, self.v.get("negative", ""), w // 16 * 16, h // 16 * 16, seed)
-        return _decode(comfy.run(base, wf, (".png", ".jpg", ".webp"), float(c.get("timeout_min", 10)) * 60))
+        # Tras varias imágenes seguidas la VRAM se fragmenta y ComfyUI-Zluda se cuelga: reinicio preventivo.
+        every = int(c.get("restart_every", 4))
+        if every and self._comfy_count >= every:
+            comfy.restart(base)
+            self._comfy_count = 0
+        try:
+            img = _decode(comfy.run(base, wf, (".png", ".jpg", ".webp"), float(c.get("timeout_min", 10)) * 60))
+        except (TimeoutError, requests.RequestException):
+            # colgado o caído: se reinicia y el bucle de reintentos vuelve a probar
+            if not comfy.restart(base):
+                self._comfy_ok = False
+            self._comfy_count = 0
+            raise
+        self._comfy_count += 1
+        return img
 
     def build_prompt(self, story: dict, scene_prompt: str) -> str:
         world = story["bible"].get("visual_world", "")
