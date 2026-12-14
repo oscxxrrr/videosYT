@@ -543,6 +543,65 @@
         }
       },
       "playlist_id": "PLRQFh1si9how"
+    },
+    {
+      "id": "2026-12-14",
+      "title": "El Corazón del Eclipse",
+      "start_date": "2026-12-14",
+      "total_parts": 7,
+      "seed": 329146741,
+      "bible": {
+        "title": "El Corazón del Eclipse",
+        "logline": "Un joven cartógrafo invidente y una audaz capitana deben encender un legendario motor solar antes de que un tirano de las sombras extinga la luz del mundo para siempre.",
+        "world": "Un universo de islas flotantes de latón y mármol suspendidas sobre un mar de nubes doradas. La magia astral se conecta a través de gigantescos astrolabios y engranajes milenarios, mientras una penumbra oscura devora lentamente los últimos reinos de luz.",
+        "visual_world": "Epic high-fantasy world featuring floating brass and white marble islands above a ocean of golden clouds. Renaissance-steampunk architecture with massive glowing astrolabes, obsidian towers, twilight purple skies with two fractured moons, vibrant blue magic energy lines, detailed lighting.",
+        "characters": [
+          {
+            "name": "Kael",
+            "role": "Cartógrafo invidente guiado por la energía astral",
+            "personality": "Determinado, perspicaz y sereno bajo presión.",
+            "voice": "chico",
+            "visual": "A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes.",
+            "pitch_offset": 0
+          },
+          {
+            "name": "Capitana Vesper",
+            "role": "Comandante de un navío volador rebelde",
+            "personality": "Valiente, sarcástica y leal a su tripulación.",
+            "voice": "mujer",
+            "visual": "A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass.",
+            "pitch_offset": 0
+          },
+          {
+            "name": "Glint",
+            "role": "Espíritu autómata protector",
+            "personality": "Curioso, leal y parlanchín.",
+            "voice": "duende",
+            "visual": "A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears.",
+            "pitch_offset": 0
+          },
+          {
+            "name": "Señor Nox",
+            "role": "Tirano corrupto de las sombras",
+            "personality": "Frío, implacable y hambriento de poder absoluto.",
+            "voice": "villano",
+            "visual": "An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes.",
+            "pitch_offset": 0
+          }
+        ],
+        "outline": [
+          "Kael descubre en su observatorio las coordenadas del Motor Solar justo cuando las criaturas de sombra del Señor Nox atacan el lugar. La capitana Vesper irrumpe en su barco volador para salvarlo en el último segundo, dejando caer el observatorio al abismo mientras la sombra cerca la ciudad.",
+          "A bordo del navío de Vesper, Kael utiliza a Glint para descifrar el mapa místico mientras navegan por una violenta tormenta electromagnética. De repente, una red de cadenas de sombra enviada por Nox atrapa la nave y destruye los propulsores principales, dejándolos a merced del vacío.",
+          "La tripulación logra un aterrizaje forzoso en Aethelgard, la ciudad flotante en ruinas donde se oculta el Motor Solar. Tras resolver un acertijo ancestral para abrir las catacumbas, Nox aparece en persona, captura a Vesper y encierra a Kael en una bóveda sin salida llena de pinchos de sombra.",
+          "Kael y Glint combinan la percepción sensorial del cartógrafo con la luz interna del pequeño autómata para encontrar un pasadizo secreto y escapar. Logran infiltrarse en la Torre del Sol, donde Nox está absorbiendo el último núcleo de luz para convertirse en una deidad inmortal.",
+          "Kael libera a Vesper de sus cadenas celestes y juntos enfrentan a los guardianes oscuros de Nox para llegar a la consola de ignición. Sin embargo, en un movimiento desesperado, Nox hiere gravemente a Vesper y bloquea el mecanismo final con su propio cuerpo espectral.",
+          "Mientras la oscuridad total comienza a tragar la luz del cielo y el aire se vuelve inrespirable, Kael comprende que la única forma de activar el motor es canalizar la energía solar a través de su propio cuerpo. Kael salta directamente al reactor central envuelto en sombras.",
+          "Kael sobrevive al impacto purificando la energía del reactor con su magia interior, lo que desata una explosión de luz solar que pulveriza a Nox y disipa la oscuridad de todo el firmamento. Vesper se recupera y juntas las islas flotantes vuelven a brillar en un amanece eterno de paz."
+        ],
+        "ending": "El Motor Solar vuelve a encenderse, expulsando a las sombras para siempre. Kael se convierte en el Gran Arquitecto del cielo, Vesper capitanea la nueva flota protectora del reino y el mundo flotante inicia una era de luz y prosperidad renovada."
+      },
+      "chapters": {},
+      "playlist_id": null
     }
   ]
 }
