@@ -684,7 +684,167 @@
           "text": "Kael: ¡La sombra devora la torre, Glint! ¡Si los engranajes se detienen, la luz morirá para siempre!\nGlint: ¡Kael, los cristales astrales están ardiendo! ¡Has alineado el gran astrolabio justo a tiempo!\nKael: Siento las muescas de bronce... ¡Es el mapa del Motor Solar! Las coordenadas apuntan a Aethelgard.\nSeñor Nox: Demasiado tarde, ciego insolente. Esas coordenadas son mías. ¡Sombras, destruid el observatorio!\nGlint: ¡Ay, no! ¡Esas criaturas oscuras rompen las paredes de mármol! ¡El suelo se rompe!\nKael: ¡Glint, guarda el mapa místico! No veo nada, pero oigo la isla flotante agrietarse.\nCapitana Vesper: ¡Apártate de la ventana, chico! ¡Salid de ahí antes de caer al abismo!\nKael: ¿Quién habla desde el exterior? ¡Oigo el rugido de unos propulsores de vapor!\nCapitana Vesper: ¡Soy la capitana Vesper! ¡Agarraos a la red de mi barco volador ya mismo!\nGlint: ¡Tengo la red! ¡Kael, salta, que la torre entera se desploma!\nKael: ¡Lo tengo! ¡Casi caigo al vacío!\nSeñor Nox: ¡No escaparéis de mi oscuridad! ¡Alcanzad esa nave antes de que cruce las nubes!\nCapitana Vesper: ¡Ni lo sueñes, Nox! ¡Acelerad los motores al máximo!\nGlint: ¡Madre mía! ¡La cúpula del observatorio acaba de precipitarse hacia el mar de nubes!\nKael: La luz de mi hogar se ha extinguido... La penumbra devora la ciudad flotante.\nCapitana Vesper: Lamento tu pérdida, cartógrafo, pero tus coordenadas son la última esperanza del mundo.\nGlint: ¡Capitana, mira atrás! ¡Un enjambre de monstruos negros persigue nuestra popa!\nKael: Puedo sentir su vibración astral... Nos rodean por el norte. ¡Hay que huir!\nCapitana Vesper: ¡Sujetaos todos! ¡Nos adentramos de cabeza en la tormenta electromagnética!",
           "summary": "Kael y Glint descubren las coordenadas del Motor Solar en Aethelgard al alinear el astrolabio, pero el Señor Nox ataca el observatorio con criaturas de sombra. La capitana Vesper aparece a tiempo en su barco volador y logra rescatar a Kael y al autómata justo cuando la torre se desploma en el abismo. El grupo escapa por los pelos hacia una tormenta electromagnética mientras la penumbra cerca la ciudad y los monstruos de Nox los persiguen.",
           "words": 241,
-          "written_on": "2026-12-14"
+          "written_on": "2026-12-14",
+          "plan": {
+            "scenes": [
+              {
+                "line": 0,
+                "prompt": "Close-up shot of Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes. He is shouting with a desperate gesture, standing next to Glint on a floating white marble platform. Epic high-fantasy world with glowing astrolabes, twilight purple skies, two fractured moons, vibrant blue magic energy lines, and dramatic cinematic lighting.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡La sombra devora la torre, Glint! ¡Si los engranajes se detienen, la luz morirá para siempre!",
+                "words": 16
+              },
+              {
+                "line": 1,
+                "prompt": "Medium shot of Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, hovering excitedly in front of Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes. Renaissance-steampunk observatory, burning astral crystals, golden clouds below, vibrant blue magic energy lines, cinematic lighting.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Kael, los cristales astrales están ardiendo! ¡Has alineado el gran astrolabio justo a tiempo!",
+                "words": 14
+              },
+              {
+                "line": 2,
+                "prompt": "Over-the-shoulder shot from Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, touching a massive glowing brass astrolabe. He has a focused, intense expression. Floating white marble islands, golden clouds, twilight purple skies, two fractured moons, highly detailed lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "Siento las muescas de bronce... ¡Es el mapa del Motor Solar! Las coordenadas apuntan a Aethelgard.",
+                "words": 16
+              },
+              {
+                "line": 3,
+                "prompt": "Low angle medium shot of Señor Nox: An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes. He is pointing a menacing hand forward in a collapsing observatory. Dark purple magic particles, obsidian towers, shattered marble, twilight sky, dramatic epic lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Demasiado tarde, ciego insolente. Esas coordenadas son mías. ¡Sombras, destruid el observatorio!",
+                "words": 12
+              },
+              {
+                "line": 4,
+                "prompt": "Wide action shot of Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, dodging dark shadowy creature attacks. The marble floor of the observatory is cracking apart. Floating brass and white marble islands, golden clouds, twilight purple skies, fractured moons, intense action lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Ay, no! ¡Esas criaturas oscuras rompen las paredes de mármol! ¡El suelo se rompe! ¡Glint, guarda el mapa místico! No veo nada, pero oigo la isla flotante agrietarse.",
+                "words": 28
+              },
+              {
+                "line": 6,
+                "prompt": "Medium shot of Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass. She leans out from a flying airship window, shouting urgently toward Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes. Steam engine glow, golden clouds, high fantasy aesthetic, dramatic lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Apártate de la ventana, chico! ¡Salid de ahí antes de caer al abismo! ¿Quién habla desde el exterior? ¡Oigo el rugido de unos propulsores de vapor!",
+                "words": 26
+              },
+              {
+                "line": 8,
+                "prompt": "Medium action shot of Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, throwing a hemp rope net from the deck of her steampunk airship. Background shows floating islands and golden clouds, cinematic lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Soy la capitana Vesper! ¡Agarraos a la red de mi barco volador ya mismo! ¡Tengo la red! ¡Kael, salta, que la torre entera se desploma!",
+                "words": 25
+              },
+              {
+                "line": 10,
+                "prompt": "Close-up shot of Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, grasping a rope net tightly with a tense expression. Floating islands, abyss below, glowing blue magic lines, detailed lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Lo tengo! ¡Casi caigo al vacío!",
+                "words": 6
+              },
+              {
+                "line": 11,
+                "prompt": "Low angle wide shot of Señor Nox: An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes, casting dark spells from a crumbling floating island toward an escaping airship. Purple magic aura, golden clouds, twilight sky, epic dramatic lighting.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡No escaparéis de mi oscuridad! ¡Alcanzad esa nave antes de que cruce las nubes! ¡Ni lo sueñes, Nox! ¡Acelerad los motores al máximo!",
+                "words": 23
+              },
+              {
+                "line": 13,
+                "prompt": "Wide cinematic shot of the massive observatory dome collapsing and plunging down into the endless ocean of golden clouds. Floating brass and white marble islands, twilight purple skies, two fractured moons, epic scale, dramatic lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Madre mía! ¡La cúpula del observatorio acaba de precipitarse hacia el mar de nubes! La luz de mi hogar se ha extinguido... La penumbra devora la ciudad flotante. Lamento tu pérdida, cartógrafo, pero tus coordenadas son la última esperanza del mundo.",
+                "words": 41
+              },
+              {
+                "line": 16,
+                "prompt": "Over-the-shoulder shot from Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, looking backward from the stern of the flying airship. A swarm of shadowy black monsters chases them through the golden clouds. Epic fantasy style, dramatic lighting.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡Capitana, mira atrás! ¡Un enjambre de monstruos negros persigue nuestra popa! Puedo sentir su vibración astral... Nos rodean por el norte. ¡Hay que huir!",
+                "words": 24
+              },
+              {
+                "line": 18,
+                "prompt": "Medium action shot of Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, firmly steering the airships brass wheel. Kael and Glint holding on. Entering a massive glowing electromagnetic storm in the golden clouds. Cinematic lighting, high fantasy.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Sujetaos todos! ¡Nos adentramos de cabeza en la tormenta electromagnética!",
+                "words": 10
+              }
+            ],
+            "hook": "¡La torre flotante se desmorona!",
+            "description": "Kael y Glint escapan por los pelos de un observatorio en ruinas mientras el misterioso Señor Nox reclama el mapa del Motor Solar.",
+            "tags": [
+              "fantasia",
+              "animacion",
+              "aventura",
+              "steampunk",
+              "magia",
+              "accion",
+              "misterio",
+              "cortometraje"
+            ]
+          }
         }
       },
       "playlist_id": null
