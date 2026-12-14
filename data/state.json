@@ -600,7 +600,93 @@
         ],
         "ending": "El Motor Solar vuelve a encenderse, expulsando a las sombras para siempre. Kael se convierte en el Gran Arquitecto del cielo, Vesper capitanea la nueva flota protectora del reino y el mundo flotante inicia una era de luz y prosperidad renovada."
       },
-      "chapters": {},
+      "chapters": {
+        "1": {
+          "part": 1,
+          "lines": [
+            {
+              "speaker": "Kael",
+              "text": "¡La sombra devora la torre, Glint! ¡Si los engranajes se detienen, la luz morirá para siempre!"
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Kael, los cristales astrales están ardiendo! ¡Has alineado el gran astrolabio justo a tiempo!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "Siento las muescas de bronce... ¡Es el mapa del Motor Solar! Las coordenadas apuntan a Aethelgard."
+            },
+            {
+              "speaker": "Señor Nox",
+              "text": "Demasiado tarde, ciego insolente. Esas coordenadas son mías. ¡Sombras, destruid el observatorio!"
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Ay, no! ¡Esas criaturas oscuras rompen las paredes de mármol! ¡El suelo se rompe!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡Glint, guarda el mapa místico! No veo nada, pero oigo la isla flotante agrietarse."
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Apártate de la ventana, chico! ¡Salid de ahí antes de caer al abismo!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¿Quién habla desde el exterior? ¡Oigo el rugido de unos propulsores de vapor!"
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Soy la capitana Vesper! ¡Agarraos a la red de mi barco volador ya mismo!"
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Tengo la red! ¡Kael, salta, que la torre entera se desploma!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "¡Lo tengo! ¡Casi caigo al vacío!"
+            },
+            {
+              "speaker": "Señor Nox",
+              "text": "¡No escaparéis de mi oscuridad! ¡Alcanzad esa nave antes de que cruce las nubes!"
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Ni lo sueñes, Nox! ¡Acelerad los motores al máximo!"
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Madre mía! ¡La cúpula del observatorio acaba de precipitarse hacia el mar de nubes!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "La luz de mi hogar se ha extinguido... La penumbra devora la ciudad flotante."
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "Lamento tu pérdida, cartógrafo, pero tus coordenadas son la última esperanza del mundo."
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Capitana, mira atrás! ¡Un enjambre de monstruos negros persigue nuestra popa!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "Puedo sentir su vibración astral... Nos rodean por el norte. ¡Hay que huir!"
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Sujetaos todos! ¡Nos adentramos de cabeza en la tormenta electromagnética!"
+            }
+          ],
+          "text": "Kael: ¡La sombra devora la torre, Glint! ¡Si los engranajes se detienen, la luz morirá para siempre!\nGlint: ¡Kael, los cristales astrales están ardiendo! ¡Has alineado el gran astrolabio justo a tiempo!\nKael: Siento las muescas de bronce... ¡Es el mapa del Motor Solar! Las coordenadas apuntan a Aethelgard.\nSeñor Nox: Demasiado tarde, ciego insolente. Esas coordenadas son mías. ¡Sombras, destruid el observatorio!\nGlint: ¡Ay, no! ¡Esas criaturas oscuras rompen las paredes de mármol! ¡El suelo se rompe!\nKael: ¡Glint, guarda el mapa místico! No veo nada, pero oigo la isla flotante agrietarse.\nCapitana Vesper: ¡Apártate de la ventana, chico! ¡Salid de ahí antes de caer al abismo!\nKael: ¿Quién habla desde el exterior? ¡Oigo el rugido de unos propulsores de vapor!\nCapitana Vesper: ¡Soy la capitana Vesper! ¡Agarraos a la red de mi barco volador ya mismo!\nGlint: ¡Tengo la red! ¡Kael, salta, que la torre entera se desploma!\nKael: ¡Lo tengo! ¡Casi caigo al vacío!\nSeñor Nox: ¡No escaparéis de mi oscuridad! ¡Alcanzad esa nave antes de que cruce las nubes!\nCapitana Vesper: ¡Ni lo sueñes, Nox! ¡Acelerad los motores al máximo!\nGlint: ¡Madre mía! ¡La cúpula del observatorio acaba de precipitarse hacia el mar de nubes!\nKael: La luz de mi hogar se ha extinguido... La penumbra devora la ciudad flotante.\nCapitana Vesper: Lamento tu pérdida, cartógrafo, pero tus coordenadas son la última esperanza del mundo.\nGlint: ¡Capitana, mira atrás! ¡Un enjambre de monstruos negros persigue nuestra popa!\nKael: Puedo sentir su vibración astral... Nos rodean por el norte. ¡Hay que huir!\nCapitana Vesper: ¡Sujetaos todos! ¡Nos adentramos de cabeza en la tormenta electromagnética!",
+          "summary": "Kael y Glint descubren las coordenadas del Motor Solar en Aethelgard al alinear el astrolabio, pero el Señor Nox ataca el observatorio con criaturas de sombra. La capitana Vesper aparece a tiempo en su barco volador y logra rescatar a Kael y al autómata justo cuando la torre se desploma en el abismo. El grupo escapa por los pelos hacia una tormenta electromagnética mientras la penumbra cerca la ciudad y los monstruos de Nox los persiguen.",
+          "words": 241,
+          "written_on": "2026-12-14"
+        }
+      },
       "playlist_id": null
     }
   ]
