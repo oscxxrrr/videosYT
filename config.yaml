@@ -147,9 +147,10 @@ youtube:
 
 tiktok:
   enabled: true                # solo desde el PC: TIKTOK_CLIENT_KEY/SECRET en .env + secrets/tiktok_token.json
-  mode: direct                 # direct: se publica solo en tu perfil | inbox: aviso en la bandeja para publicarlo tú
-                               # (el aviso de la bandeja no llegaba al móvil → desde el 15/12 se usa direct)
-  privacy: SELF_ONLY           # privado ("Solo yo"): lo ves en tu perfil y lo pones en público tú (app sin auditar)
+  mode: inbox                  # inbox: llega a tu TikTok (bandeja de entrada) y lo publicas tú
+                               # direct NO funciona sin auditoría: "unaudited_client_can_only_post_to_private_accounts"
+                               # (solo si la cuenta entera es privada), ni siquiera con SELF_ONLY
+  privacy: SELF_ONLY           # solo en modo direct
   ai_label: true               # marca el vídeo como "contenido generado por IA" (TikTok lo exige)
   cover_ms: 1500               # fotograma de portada (milisegundos)
   redirect_uri: "https://oscxxrrr.github.io/videosYT/callback.html"
