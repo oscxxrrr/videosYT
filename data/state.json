@@ -850,6 +850,87 @@
           "uploaded_at": "2026-12-14T17:58:49",
           "tiktok_publish_id": "v_inbox_file~v2.7719204728961304598",
           "tiktok_status": "PROCESSING"
+        },
+        "2": {
+          "part": 2,
+          "lines": [
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Agarraos fuerte a la cubierta! ¡Los rayos púrpuras de la tormenta golpean el casco de latón!"
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Ay, ay! ¡Mis engranajes chisporrotean! ¡El viento violento nos saca de la ruta!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "Vesper, mantén el rumbo. Siento la vibración astral del mapa místico entre mis manos."
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Es imposible pilotar! ¡Las nubes doradas desprenden descargas de energía continua!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "Glint, proyecta tu luz sobre los relieves de bronce. Guiaré tus destellos por las muescas."
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Entendido! Coloco mi núcleo luminoso aquí... ¡Las runas celestes están deslumbrando!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "Lo tengo. Las coordenadas místicas hacia Aethelgard indican cruzar el ojo de la tempestad."
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Excelente trabajo! ¡Viraje a babor, directos hacia el vórtice!"
+            },
+            {
+              "speaker": "Señor Nox",
+              "text": "Creíais que una simple tormenta os libraría de mi aliento... Qué ilusos."
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Esa voz sombría retumba arriba! ¡Enormes eslabones oscuros caen desde el cielo!"
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Son cadenas espectrales! ¡Están atrapando el barco y aplastando la cubierta!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "Siento una helada opresión de sombra en la estructura. ¡Van a por los propulsores!"
+            },
+            {
+              "speaker": "Señor Nox",
+              "text": "Ningún mortal encenderá el Motor Solar. ¡Destruid sus motores de vapor ahora mismo!"
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡No! ¡Una cadena destruye la hélice principal! ¡Sale muchísimo humo negro!"
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Maldición! ¡El manómetro cae a cero y el timón se ha bloqueado!"
+            },
+            {
+              "speaker": "Kael",
+              "text": "El navío pierde la sustentación... Nos estamos escorando violentamente a la derecha."
+            },
+            {
+              "speaker": "Glint",
+              "text": "¡Nos caemos! ¡La nave se precipita al vacío sin propulsión!"
+            },
+            {
+              "speaker": "Capitana Vesper",
+              "text": "¡Sujetaos a lo que podáis! ¡Vamos a estrellarnos contra las ruinas!"
+            }
+          ],
+          "text": "Capitana Vesper: ¡Agarraos fuerte a la cubierta! ¡Los rayos púrpuras de la tormenta golpean el casco de latón!\nGlint: ¡Ay, ay! ¡Mis engranajes chisporrotean! ¡El viento violento nos saca de la ruta!\nKael: Vesper, mantén el rumbo. Siento la vibración astral del mapa místico entre mis manos.\nCapitana Vesper: ¡Es imposible pilotar! ¡Las nubes doradas desprenden descargas de energía continua!\nKael: Glint, proyecta tu luz sobre los relieves de bronce. Guiaré tus destellos por las muescas.\nGlint: ¡Entendido! Coloco mi núcleo luminoso aquí... ¡Las runas celestes están deslumbrando!\nKael: Lo tengo. Las coordenadas místicas hacia Aethelgard indican cruzar el ojo de la tempestad.\nCapitana Vesper: ¡Excelente trabajo! ¡Viraje a babor, directos hacia el vórtice!\nSeñor Nox: Creíais que una simple tormenta os libraría de mi aliento... Qué ilusos.\nGlint: ¡Esa voz sombría retumba arriba! ¡Enormes eslabones oscuros caen desde el cielo!\nCapitana Vesper: ¡Son cadenas espectrales! ¡Están atrapando el barco y aplastando la cubierta!\nKael: Siento una helada opresión de sombra en la estructura. ¡Van a por los propulsores!\nSeñor Nox: Ningún mortal encenderá el Motor Solar. ¡Destruid sus motores de vapor ahora mismo!\nGlint: ¡No! ¡Una cadena destruye la hélice principal! ¡Sale muchísimo humo negro!\nCapitana Vesper: ¡Maldición! ¡El manómetro cae a cero y el timón se ha bloqueado!\nKael: El navío pierde la sustentación... Nos estamos escorando violentamente a la derecha.\nGlint: ¡Nos caemos! ¡La nave se precipita al vacío sin propulsión!\nCapitana Vesper: ¡Sujetaos a lo que podáis! ¡Vamos a estrellarnos contra las ruinas!",
+          "summary": "Navegando a través de una violenta tormenta electromagnética, Kael guía a Glint para ilumina el mapa místico de bronce y descifrar el rumbo hacia Aethelgard. Sin embargo, el Señor Nox reaparece y lanza una red de cadenas espectrales sobre el barco volador. La hélice principal y los motores quedan destruidos, dejando a la nave sin control mientras cae precipitadamente hacia las ruinas flotantes.",
+          "words": 221,
+          "written_on": "2026-12-15"
         }
       },
       "playlist_id": "PLd3RP3AhCSAg"
