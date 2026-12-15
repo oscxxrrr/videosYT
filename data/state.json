@@ -930,7 +930,167 @@
           "text": "Capitana Vesper: ¡Agarraos fuerte a la cubierta! ¡Los rayos púrpuras de la tormenta golpean el casco de latón!\nGlint: ¡Ay, ay! ¡Mis engranajes chisporrotean! ¡El viento violento nos saca de la ruta!\nKael: Vesper, mantén el rumbo. Siento la vibración astral del mapa místico entre mis manos.\nCapitana Vesper: ¡Es imposible pilotar! ¡Las nubes doradas desprenden descargas de energía continua!\nKael: Glint, proyecta tu luz sobre los relieves de bronce. Guiaré tus destellos por las muescas.\nGlint: ¡Entendido! Coloco mi núcleo luminoso aquí... ¡Las runas celestes están deslumbrando!\nKael: Lo tengo. Las coordenadas místicas hacia Aethelgard indican cruzar el ojo de la tempestad.\nCapitana Vesper: ¡Excelente trabajo! ¡Viraje a babor, directos hacia el vórtice!\nSeñor Nox: Creíais que una simple tormenta os libraría de mi aliento... Qué ilusos.\nGlint: ¡Esa voz sombría retumba arriba! ¡Enormes eslabones oscuros caen desde el cielo!\nCapitana Vesper: ¡Son cadenas espectrales! ¡Están atrapando el barco y aplastando la cubierta!\nKael: Siento una helada opresión de sombra en la estructura. ¡Van a por los propulsores!\nSeñor Nox: Ningún mortal encenderá el Motor Solar. ¡Destruid sus motores de vapor ahora mismo!\nGlint: ¡No! ¡Una cadena destruye la hélice principal! ¡Sale muchísimo humo negro!\nCapitana Vesper: ¡Maldición! ¡El manómetro cae a cero y el timón se ha bloqueado!\nKael: El navío pierde la sustentación... Nos estamos escorando violentamente a la derecha.\nGlint: ¡Nos caemos! ¡La nave se precipita al vacío sin propulsión!\nCapitana Vesper: ¡Sujetaos a lo que podáis! ¡Vamos a estrellarnos contra las ruinas!",
           "summary": "Navegando a través de una violenta tormenta electromagnética, Kael guía a Glint para ilumina el mapa místico de bronce y descifrar el rumbo hacia Aethelgard. Sin embargo, el Señor Nox reaparece y lanza una red de cadenas espectrales sobre el barco volador. La hélice principal y los motores quedan destruidos, dejando a la nave sin control mientras cae precipitadamente hacia las ruinas flotantes.",
           "words": 221,
-          "written_on": "2026-12-15"
+          "written_on": "2026-12-15",
+          "plan": {
+            "scenes": [
+              {
+                "line": 0,
+                "prompt": "Low-angle medium shot. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, shouting in determination while gripping a wooden steering wheel on the brass deck of a fantasy airship. Violet lightning strikes around twilight purple skies with two fractured moons above an ocean of golden clouds. 3D animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Agarraos fuerte a la cubierta! ¡Los rayos púrpuras de la tormenta golpean el casco de latón!",
+                "words": 16
+              },
+              {
+                "line": 1,
+                "prompt": "Close-up shot. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, looking panicked as bright electrical sparks fly from its metallic joints in violent turbulent winds. Background shows the airship deck and dark purple storm clouds. 3D animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Ay, ay! ¡Mis engranajes chisporrotean! ¡El viento violento nos saca de la ruta!",
+                "words": 13
+              },
+              {
+                "line": 2,
+                "prompt": "Over-the-shoulder medium shot. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, calmly touching glowing blue magic energy lines on an ancient map. Capitana Vesper is visible in the background steering the ship. 3D animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "Vesper, mantén el rumbo. Siento la vibración astral del mapa místico entre mis manos.",
+                "words": 14
+              },
+              {
+                "line": 3,
+                "prompt": "Dynamic wide shot. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, pointing fiercely at massive energy discharges erupting from golden clouds ahead. Floating brass and white marble islands in the distance. 3D animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Es imposible pilotar! ¡Las nubes doradas desprenden descargas de energía continua!",
+                "words": 11
+              },
+              {
+                "line": 4,
+                "prompt": "Medium close-up shot. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, gesturing to Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, who projects glowing yellow light over bronze runes on the ship console. 3D animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "Glint, proyecta tu luz sobre los relieves de bronce. Guiaré tus destellos por las muescas. ¡Entendido! Coloco mi núcleo luminoso aquí... ¡Las runas celestes están deslumbrando!",
+                "words": 26
+              },
+              {
+                "line": 6,
+                "prompt": "Wide shot looking toward the airship bow. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, pointing forward into a massive swirling eye of a storm. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, turns the wheel sharply. 3D animation style.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Lo tengo. Las coordenadas místicas hacia Aethelgard indican cruzar el ojo de la tempestad. ¡Excelente trabajo! ¡Viraje a babor, directos hacia el vórtice!",
+                "words": 23
+              },
+              {
+                "line": 8,
+                "prompt": "Extreme low-angle shot. Señor Nox: An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes, floating menacingly in the purple sky above two fractured moons, casting dark magic downwards. 3D animation style.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "Creíais que una simple tormenta os libraría de mi aliento... Qué ilusos.",
+                "words": 12
+              },
+              {
+                "line": 9,
+                "prompt": "Close-up shot. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, looking up in terror as massive shadowy spectral chains descend from dark violet clouds. 3D animation style.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Esa voz sombría retumba arriba! ¡Enormes eslabones oscuros caen desde el cielo!",
+                "words": 12
+              },
+              {
+                "line": 10,
+                "prompt": "Action wide shot. Massive spectral obsidian chains crash down onto the brass deck of the ship. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, draws her cutlass. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, staggers back. 3D animation style.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Son cadenas espectrales! ¡Están atrapando el barco y aplastando la cubierta! Siento una helada opresión de sombra en la estructura. ¡Van a por los propulsores!",
+                "words": 25
+              },
+              {
+                "line": 12,
+                "prompt": "Medium wide shot. Señor Nox: An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes, extending a heavy gauntlet to unleash purple shadowy blasts directly into the ship's steam engines. 3D animation style.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Ningún mortal encenderá el Motor Solar. ¡Destruid sus motores de vapor ahora mismo!",
+                "words": 13
+              },
+              {
+                "line": 13,
+                "prompt": "Medium shot. Dense black smoke erupts from a shattered brass propeller engine. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, looks in horror at a dead pressure gauge and locked rudder control. 3D animation style.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": false
+                },
+                "narration": "¡No! ¡Una cadena destruye la hélice principal! ¡Sale muchísimo humo negro! ¡Maldición! ¡El manómetro cae a cero y el timón se ha bloqueado!",
+                "words": 23
+              },
+              {
+                "line": 15,
+                "prompt": "Dramatic Dutch-angle wide shot. The brass airship tilts violently sideways, plunging into an abyss of golden clouds toward ancient white marble ruins. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, grips the railing desperately alongside Capitana Vesper. 3D animation style.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "El navío pierde la sustentación... Nos estamos escorando violentamente a la derecha. ¡Nos caemos! ¡La nave se precipita al vacío sin propulsión! ¡Sujetaos a lo que podáis! ¡Vamos a estrellarnos contra las ruinas!",
+                "words": 33
+              }
+            ],
+            "hook": "¡Cadenas de sombra destruyen el barco!",
+            "description": "Atrapados en una tempestad astral, la tripulación intenta atravesar el ojo del vórtice. Sin embargo, el temible Señor Nox aparece desde el cielo para aplastar sus propulsores. ¿Sobrevivirán a una caída libre inminente?",
+            "tags": [
+              "fantasia epica",
+              "animacion 3d",
+              "steampunk",
+              "aventura",
+              "magia",
+              "batalla aerea",
+              "serie animada",
+              "shorts"
+            ]
+          }
         }
       },
       "playlist_id": "PLd3RP3AhCSAg"
