@@ -1182,7 +1182,167 @@
           "text": "Capitana Vesper: ¡El casco de latón choca contra el suelo de mármol de Aethelgard!\nGlint: ¡Ay, mis tuercas! ¡Hemos aterrizado de golpe entre las ruinas flotantes!\nKael: Tranquilos. Percibo la densa y milenaria energía astral de las catacumbas.\nCapitana Vesper: El barco ya no sirve para volar. Hay que buscar el Motor Solar rápido.\nGlint: ¡Miren! ¡Una gran puerta de piedra gigante bloquea el acceso al templo!\nKael: Mis dedos leen el bajorrelieve. Dice que solo la luz y la sombra abren el camino.\nGlint: ¡Mi núcleo emite destellos dorados y tú guías tus manos con precisión!\nKael: Coloca tu luz exactamente en la muesca central de esta cerradura ancestral.\nGlint: ¡Ya está hecho! La pesada puerta de mármol se abre con un eco profundo.\nCapitana Vesper: Excelente trabajo los dos. Bajemos a las catacumbas antes de que sea tarde.\nSeñor Nox: Demasiado tarde, insolente capitana. Vuestro pequeño viaje termina aquí mismo.\nCapitana Vesper: ¡Nox! ¡Apártate de nuestro camino, miserable engendro de las sombras!\nSeñor Nox: Tus vanas amenazas no sirven de nada. Te atrapo ahora mismo en mis garras.\nCapitana Vesper: ¡Kael, corre hacia el interior del templo! ¡No dejes que te capture también!\nKael: ¡Vesper! Siento tus piscos alejarse y cadenas oscuras aprisionándote fuerte.\nSeñor Nox: Y al ciego inútil lo encerraré en una tumba profunda sin ninguna salida.\nGlint: ¡Nos empuja con violencia hacia una oscura bóveda subterránea excavada en piedra!\nKael: Escucho paredes metálicas pesadas cerrándose de golpe a nuestro alrededor.\nGlint: ¡Ay no! ¡Pinchos afilados formados de pura sombra emergen de las paredes!\nKael: Nos quedamos sin espacio para movernos. La trampa está completamente sellada.",
           "summary": "La tripulación logra un aterrizaje forzoso en las ruinas flotantes de Aethelgard. Kael y Glint consiguen abrir la puerta de las catacumbas resolviendo un acertijo ancestral, pero el Señor Nox aparece por sorpresa, captura a la capitana Vesper y encierra a Kael y a Glint en una oscura bóveda subterránea repleta de mortales pinchos de sombra.",
           "words": 242,
-          "written_on": "2026-12-16"
+          "written_on": "2026-12-16",
+          "plan": {
+            "scenes": [
+              {
+                "line": 0,
+                "prompt": "Dynamic low-angle wide shot in 3D animation style. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, crouching defensively on a shattered white marble floor amidst swirling smoke. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, hovers dizzily nearby. Background shows floating brass islands under a twilight purple sky with two fractured moons.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡El casco de latón choca contra el suelo de mármol de Aethelgard! ¡Ay, mis tuercas! ¡Hemos aterrizado de golpe entre las ruinas flotantes!",
+                "words": 23
+              },
+              {
+                "line": 2,
+                "prompt": "Medium shot in 3D animation style. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, standing serenely with hands outstretched sensing glowing vibrant blue magic energy lines. In the background, Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, looks with a frustrated expression at a broken airship hull.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "Tranquilos. Percibo la densa y milenaria energía astral de las catacumbas. El barco ya no sirve para volar. Hay que buscar el Motor Solar rápido.",
+                "words": 25
+              },
+              {
+                "line": 4,
+                "prompt": "Over-the-shoulder wide shot in 3D animation style behind Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, points excited wings up towards a colossal ancient marble temple door carved with intricate astrolabe reliefs.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": false,
+                  "light": false
+                },
+                "narration": "¡Miren! ¡Una gran puerta de piedra gigante bloquea el acceso al templo!",
+                "words": 12
+              },
+              {
+                "line": 5,
+                "prompt": "Close-up shot in 3D animation style. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, touching glowing stone bas-reliefs with a focused gesture. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, hovers close to Kael's shoulder, glowing bright golden from its mechanical chest core.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": false,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "Mis dedos leen el bajorrelieve. Dice que solo la luz y la sombra abren el camino. ¡Mi núcleo emite destellos dorados y tú guías tus manos con precisión!",
+                "words": 28
+              },
+              {
+                "line": 7,
+                "prompt": "Low-angle dynamic wide shot in 3D animation style. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, channels intense golden energy into the central keyhole of a giant stone temple door. The colossal marble door splits open, radiating vibrant blue energy and dust clouds, while Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, guides from below.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Coloca tu luz exactamente en la muesca central de esta cerradura ancestral. ¡Ya está hecho! La pesada puerta de mármol se abre con un eco profundo.",
+                "words": 26
+              },
+              {
+                "line": 9,
+                "prompt": "Medium close-up shot in 3D animation style. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, smiling with a heroic, determined expression as she gestures toward a dark descending staircase inside the marble catacombs under a twilight purple sky.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": false,
+                  "action": false,
+                  "light": false
+                },
+                "narration": "Excelente trabajo los dos. Bajemos a las catacumbas antes de que sea tarde.",
+                "words": 13
+              },
+              {
+                "line": 10,
+                "prompt": "Dramatic high-contrast shot in 3D animation style. Señor Nox: An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes, emerges menacingly from a dark shadowy vortex. Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass, draws her blade fiercely to protect her companions.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Demasiado tarde, insolente capitana. Vuestro pequeño viaje termina aquí mismo. ¡Nox! ¡Apártate de nuestro camino, miserable engendro de las sombras!",
+                "words": 20
+              },
+              {
+                "line": 12,
+                "prompt": "Dynamic action shot in 3D animation style. Señor Nox: An imposing 7-foot tall dark sorcerer in jagged obsidian plate armor, wearing a dark violet cloak, with a shadowy face containing glowing purple eyes, extends tendrils of dark magic energy, binding Capitana Vesper: A 32-year-old athletic human woman, raven hair braided to the side, sharp features, wearing crimson leather armor with gold trim and carrying an ornate cutlass. She struggles furiously while shouting desperately to Kael.",
+                "fx": {
+                  "particles": "sparkles",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Tus vanas amenazas no sirven de nada. Te atrapo ahora mismo en mis garras. ¡Kael, corre hacia el interior del templo! ¡No dejes que te capture también!",
+                "words": 27
+              },
+              {
+                "line": 14,
+                "prompt": "Emotional close-up shot in 3D animation style. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, showing intense shock and alarm as his blindfold flashes blue. In the dark background, dark smoky shadow chains bind a struggling figure.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": false,
+                  "light": true
+                },
+                "narration": "¡Vesper! Siento tus piscos alejarse y cadenas oscuras aprisionándote fuerte. Y al ciego inútil lo encerraré en una tumba profunda sin ninguna salida.",
+                "words": 23
+              },
+              {
+                "line": 16,
+                "prompt": "Dutch-angle dynamic shot in 3D animation style. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, and Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, get thrown violently backward into an underground stone vault by a dark energy shockwave.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "¡Nos empuja con violencia hacia una oscura bóveda subterránea excavada en piedra!",
+                "words": 12
+              },
+              {
+                "line": 17,
+                "prompt": "Terrifying medium low-angle shot in 3D animation style. Heavy metal and obsidian walls slam shut around Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, and Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears. Spikes of pure dark shadow emerge ominously from the closing stone walls.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": true,
+                  "light": true
+                },
+                "narration": "Escucho paredes metálicas pesadas cerrándose de golpe a nuestro alrededor. ¡Ay no! ¡Pinchos afilados formados de pura sombra emergen de las paredes!",
+                "words": 22
+              },
+              {
+                "line": 19,
+                "prompt": "Claustrophobic close-up shot in 3D animation style. Kael: A 19-year-old slender young man with silver hair, wearing a navy blue leather coat with brass buckles, carrying a map tube, wearing a translucent blindfold over glowing pale blue eyes, trapped inside a dark sealed chamber with his back pressed against cold ancient stone. Glint: A small 8-inch clockwork fairy made of polished brass, with sapphire crystal wings, glowing yellow eyes, and visible tiny inner gears, casts faint desperate yellow light on Kael's anxious face.",
+                "fx": {
+                  "particles": "dust",
+                  "fog": true,
+                  "action": false,
+                  "light": false
+                },
+                "narration": "Nos quedamos sin espacio para movernos. La trampa está completamente sellada.",
+                "words": 11
+              }
+            ],
+            "hook": "¡Atrapados en la trampa mortal de Nox!",
+            "description": "El grupo logra abrir las misteriosas catacumbas de Aethelgard, pero Señor Nox aparece de imprevisto. Tras capturar a la Capitana Vesper, el villano encierra a Kael y Glint en una trampa subterránea de la que parece imposible escapar.",
+            "tags": [
+              "animacion 3d",
+              "fantasia epica",
+              "el corazon del eclipse",
+              "steampunk",
+              "aventura",
+              "magia",
+              "historias de fantasia",
+              "shorts de fantasia"
+            ]
+          }
         }
       },
       "playlist_id": "PLd3RP3AhCSAg"
